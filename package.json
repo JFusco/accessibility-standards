@@ -65,8 +65,9 @@
     "build": "node bin/accessibility-standards.mjs build",
     "validate": "node bin/accessibility-standards.mjs validate",
     "test": "node --test tests/unit/*.test.mjs",
+    "test:scan": "python3 scripts/source-scan.selftest.py",
     "prepack": "npm run build",
-    "verify:ci": "pnpm release:preflight && pnpm release:preflight:selftest && pnpm validate && pnpm build && pnpm test && pnpm wiki:check && pnpm test:packed"
+    "verify:ci": "pnpm release:preflight && pnpm release:preflight:selftest && pnpm validate && pnpm build && pnpm test && pnpm test:scan && pnpm wiki:check && pnpm test:packed"
   },
   "devDependencies": {
     "@commitlint/cli": "21.2.4",
