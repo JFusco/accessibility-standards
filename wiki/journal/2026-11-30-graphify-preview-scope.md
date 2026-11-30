@@ -1,6 +1,8 @@
 ---
 topics: [project-maintenance]
 plans: [2026-11-30-document-graphify-preview-scope-1712a981c0.md]
+issue: 'https://github.com/jfusco/accessibility-standards/issues/65'
+issues: ['https://github.com/jfusco/accessibility-standards/issues/65']
 ---
 
 # Document Graphify preview scope
