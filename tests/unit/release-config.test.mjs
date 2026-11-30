@@ -45,3 +45,13 @@ test('wiki maintenance PR titles suppress a release when used as squash commit m
     }
   }
 });
+
+test('documentation-only deliveries publish only without the skip-release marker', async () => {
+  const [, options] = analyzer;
+  const subject = 'docs(consumer): document adoption';
+  assert.equal(await analyzeCommits(options, { commits: [{ message: subject }], logger }), 'patch');
+  assert.equal(
+    await analyzeCommits(options, { commits: [{ message: `${subject} [skip release]` }], logger }),
+    null,
+  );
+});
