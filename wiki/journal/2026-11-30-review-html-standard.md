@@ -1,5 +1,7 @@
 ---
 topics: [project-maintenance]
+issue: 'https://github.com/jfusco/accessibility-standards/issues/22'
+issues: ['https://github.com/jfusco/accessibility-standards/issues/22']
 ---
 # Accept the HTML Standard baseline
 
