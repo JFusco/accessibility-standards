@@ -2,12 +2,12 @@
   "version": 1,
   "wikiRoot": "wiki",
   "counts": {
-    "nodes": 15,
-    "edges": 20,
+    "nodes": 17,
+    "edges": 25,
     "byType": {
       "index": 3,
-      "journal": 8,
-      "plan": 2,
+      "journal": 9,
+      "plan": 3,
       "topic": 2
     }
   },
@@ -39,8 +39,8 @@
       ],
       "bytes": 713,
       "degree": 1,
-      "x": 0.669131,
-      "y": 0.743145,
+      "x": 0.739009,
+      "y": 0.673696,
       "size": 8
     },
     {
@@ -64,8 +64,8 @@
       ],
       "bytes": 740,
       "degree": 1,
-      "x": 0.309017,
-      "y": 0.951057,
+      "x": 0.445738,
+      "y": 0.895163,
       "size": 8
     },
     {
@@ -83,8 +83,8 @@
       ],
       "bytes": 1083,
       "degree": 3,
-      "x": -0.104528,
-      "y": 0.994522,
+      "x": 0.092268,
+      "y": 0.995734,
       "size": 8
     },
     {
@@ -108,8 +108,8 @@
       ],
       "bytes": 542,
       "degree": 0,
-      "x": -0.5,
-      "y": 0.866025,
+      "x": -0.273663,
+      "y": 0.961826,
       "size": 8
     },
     {
@@ -127,8 +127,8 @@
       ],
       "bytes": 773,
       "degree": 1,
-      "x": -0.809017,
-      "y": 0.587785,
+      "x": -0.602635,
+      "y": 0.798017,
       "size": 8
     },
     {
@@ -146,8 +146,8 @@
       ],
       "bytes": 945,
       "degree": 1,
-      "x": -0.978148,
-      "y": 0.207912,
+      "x": -0.850217,
+      "y": 0.526432,
       "size": 8
     },
     {
@@ -165,8 +165,8 @@
       ],
       "bytes": 1065,
       "degree": 1,
-      "x": -0.978148,
-      "y": -0.207912,
+      "x": -0.982973,
+      "y": 0.18375,
       "size": 8
     },
     {
@@ -184,8 +184,27 @@
       ],
       "bytes": 579,
       "degree": 3,
-      "x": -0.809017,
-      "y": -0.587785,
+      "x": -0.982973,
+      "y": -0.18375,
+      "size": 8
+    },
+    {
+      "id": "wiki/journal/2026-11-29-verified-graphify-source.md",
+      "label": "Record the verified Graphify revision",
+      "type": "journal",
+      "aliases": [],
+      "githubRefs": [
+        {
+          "repository": "jfusco/accessibility-standards",
+          "kind": "issue",
+          "number": 38,
+          "url": "https://github.com/jfusco/accessibility-standards/issues/38"
+        }
+      ],
+      "bytes": 641,
+      "degree": 3,
+      "x": -0.850217,
+      "y": -0.526432,
       "size": 8
     },
     {
@@ -196,8 +215,8 @@
       "githubRefs": [],
       "bytes": 2928,
       "degree": 2,
-      "x": 0.913545,
-      "y": 0.406737,
+      "x": 0.932472,
+      "y": 0.361242,
       "size": 12
     },
     {
@@ -208,8 +227,8 @@
       "githubRefs": [],
       "bytes": 1437,
       "degree": 2,
-      "x": -0.5,
-      "y": -0.866025,
+      "x": -0.602635,
+      "y": -0.798017,
       "size": 8
     },
     {
@@ -220,8 +239,20 @@
       "githubRefs": [],
       "bytes": 673,
       "degree": 3,
-      "x": -0.104528,
-      "y": -0.994522,
+      "x": -0.273663,
+      "y": -0.961826,
+      "size": 8
+    },
+    {
+      "id": "wiki/plans/2026-11-29-record-the-verified-graphify-source-revision-167e57d57b.md",
+      "label": "Record the verified Graphify source revision",
+      "type": "plan",
+      "aliases": [],
+      "githubRefs": [],
+      "bytes": 635,
+      "degree": 3,
+      "x": 0.092268,
+      "y": -0.995734,
       "size": 8
     },
     {
@@ -230,10 +261,10 @@
       "type": "index",
       "aliases": [],
       "githubRefs": [],
-      "bytes": 809,
-      "degree": 4,
-      "x": 0.309017,
-      "y": -0.951057,
+      "bytes": 1092,
+      "degree": 5,
+      "x": 0.445738,
+      "y": -0.895163,
       "size": 12
     },
     {
@@ -242,10 +273,10 @@
       "type": "topic",
       "aliases": [],
       "githubRefs": [],
-      "bytes": 932,
-      "degree": 9,
-      "x": 0.669131,
-      "y": -0.743145,
+      "bytes": 1074,
+      "degree": 12,
+      "x": 0.739009,
+      "y": -0.673696,
       "size": 8
     },
     {
@@ -256,8 +287,8 @@
       "githubRefs": [],
       "bytes": 1472,
       "degree": 4,
-      "x": 0.913545,
-      "y": -0.406737,
+      "x": 0.932472,
+      "y": -0.361242,
       "size": 8
     }
   ],
@@ -291,6 +322,13 @@
       "relation": "link"
     },
     {
+      "id": "296e559d33691800",
+      "source": "wiki/plans/2026-11-29-record-the-verified-graphify-source-revision-167e57d57b.md",
+      "target": "wiki/topics/project-maintenance.md",
+      "type": "topic",
+      "relation": "topic"
+    },
+    {
       "id": "355b085344694472",
       "source": "wiki/INDEX.md",
       "target": "wiki/MECHANICS.md",
@@ -308,6 +346,13 @@
       "id": "576099385cf489ff",
       "source": "wiki/topics/project-maintenance.md",
       "target": "wiki/journal/2026-11-29-project-code-graph.md",
+      "type": "link",
+      "relation": "link"
+    },
+    {
+      "id": "6035496843a796e6",
+      "source": "wiki/plans/INDEX.md",
+      "target": "wiki/plans/2026-11-29-record-the-verified-graphify-source-revision-167e57d57b.md",
       "type": "link",
       "relation": "link"
     },
@@ -375,6 +420,13 @@
       "relation": "topic"
     },
     {
+      "id": "d6ca0f98868fd6fd",
+      "source": "wiki/journal/2026-11-29-verified-graphify-source.md",
+      "target": "wiki/topics/project-maintenance.md",
+      "type": "topic",
+      "relation": "topic"
+    },
+    {
       "id": "dc477bef96e3a2fc",
       "source": "wiki/plans/2026-11-23-issue-d1ddd2d68c.md",
       "target": "wiki/topics/standalone-contracts.md",
@@ -389,6 +441,13 @@
       "relation": "link"
     },
     {
+      "id": "e9a5abda339569b0",
+      "source": "wiki/journal/2026-11-29-verified-graphify-source.md",
+      "target": "wiki/plans/2026-11-29-record-the-verified-graphify-source-revision-167e57d57b.md",
+      "type": "plan",
+      "relation": "plan"
+    },
+    {
       "id": "f14eee52a0d9939e",
       "source": "wiki/journal/2026-11-24-verify-public-adoption.md",
       "target": "wiki/topics/standalone-contracts.md",
@@ -401,6 +460,13 @@
       "target": "wiki/topics/standalone-contracts.md",
       "type": "topic",
       "relation": "topic"
+    },
+    {
+      "id": "f9c6f0c34b2d9e99",
+      "source": "wiki/topics/project-maintenance.md",
+      "target": "wiki/journal/2026-11-29-verified-graphify-source.md",
+      "type": "link",
+      "relation": "link"
     }
   ]
 }
