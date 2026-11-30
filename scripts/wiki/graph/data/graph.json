@@ -2,12 +2,12 @@
   "version": 1,
   "wikiRoot": "wiki",
   "counts": {
-    "nodes": 23,
-    "edges": 32,
+    "nodes": 25,
+    "edges": 37,
     "byType": {
       "index": 3,
-      "journal": 15,
-      "plan": 3,
+      "journal": 16,
+      "plan": 4,
       "topic": 2
     }
   },
@@ -39,8 +39,8 @@
       ],
       "bytes": 713,
       "degree": 1,
-      "x": 0.854419,
-      "y": 0.519584,
+      "x": 0.876307,
+      "y": 0.481754,
       "size": 8
     },
     {
@@ -64,8 +64,8 @@
       ],
       "bytes": 740,
       "degree": 1,
-      "x": 0.682553,
-      "y": 0.730836,
+      "x": 0.728969,
+      "y": 0.684547,
       "size": 8
     },
     {
@@ -83,8 +83,8 @@
       ],
       "bytes": 1083,
       "degree": 3,
-      "x": 0.460065,
-      "y": 0.887885,
+      "x": 0.535827,
+      "y": 0.844328,
       "size": 8
     },
     {
@@ -108,8 +108,8 @@
       ],
       "bytes": 542,
       "degree": 0,
-      "x": 0.203456,
-      "y": 0.979084,
+      "x": 0.309017,
+      "y": 0.951057,
       "size": 8
     },
     {
@@ -127,8 +127,8 @@
       ],
       "bytes": 773,
       "degree": 2,
-      "x": -0.068242,
-      "y": 0.997669,
+      "x": 0.062791,
+      "y": 0.998027,
       "size": 8
     },
     {
@@ -146,8 +146,8 @@
       ],
       "bytes": 945,
       "degree": 2,
-      "x": -0.33488,
-      "y": 0.942261,
+      "x": -0.187381,
+      "y": 0.982287,
       "size": 8
     },
     {
@@ -165,8 +165,8 @@
       ],
       "bytes": 1065,
       "degree": 1,
-      "x": -0.57668,
-      "y": 0.81697,
+      "x": -0.425779,
+      "y": 0.904827,
       "size": 8
     },
     {
@@ -184,8 +184,8 @@
       ],
       "bytes": 648,
       "degree": 3,
-      "x": -0.775711,
-      "y": 0.631088,
+      "x": -0.637424,
+      "y": 0.770513,
       "size": 8
     },
     {
@@ -203,8 +203,8 @@
       ],
       "bytes": 710,
       "degree": 3,
-      "x": -0.917211,
-      "y": 0.398401,
+      "x": -0.809017,
+      "y": 0.587785,
       "size": 8
     },
     {
@@ -222,8 +222,8 @@
       ],
       "bytes": 1159,
       "degree": 4,
-      "x": -0.990686,
-      "y": 0.136167,
+      "x": -0.929776,
+      "y": 0.368125,
       "size": 8
     },
     {
@@ -247,8 +247,33 @@
       ],
       "bytes": 1207,
       "degree": 2,
-      "x": -0.990686,
-      "y": -0.136167,
+      "x": -0.992115,
+      "y": 0.125333,
+      "size": 8
+    },
+    {
+      "id": "wiki/journal/2026-11-30-graphify-preview-scope.md",
+      "label": "Document Graphify preview scope",
+      "type": "journal",
+      "aliases": [],
+      "githubRefs": [
+        {
+          "repository": "jfusco/accessibility-standards",
+          "kind": "issue",
+          "number": 65,
+          "url": "https://github.com/jfusco/accessibility-standards/issues/65"
+        },
+        {
+          "repository": "jfusco/accessibility-standards",
+          "kind": "pull-request",
+          "number": 41,
+          "url": "https://github.com/jfusco/accessibility-standards/pull/41"
+        }
+      ],
+      "bytes": 1155,
+      "degree": 3,
+      "x": -0.992115,
+      "y": -0.125333,
       "size": 8
     },
     {
@@ -266,8 +291,8 @@
       ],
       "bytes": 504,
       "degree": 0,
-      "x": -0.917211,
-      "y": -0.398401,
+      "x": -0.929776,
+      "y": -0.368125,
       "size": 8
     },
     {
@@ -291,8 +316,8 @@
       ],
       "bytes": 609,
       "degree": 0,
-      "x": -0.775711,
-      "y": -0.631088,
+      "x": -0.809017,
+      "y": -0.587785,
       "size": 8
     },
     {
@@ -316,8 +341,8 @@
       ],
       "bytes": 529,
       "degree": 0,
-      "x": -0.57668,
-      "y": -0.81697,
+      "x": -0.637424,
+      "y": -0.770513,
       "size": 8
     },
     {
@@ -335,8 +360,8 @@
       ],
       "bytes": 1389,
       "degree": 1,
-      "x": -0.33488,
-      "y": -0.942261,
+      "x": -0.425779,
+      "y": -0.904827,
       "size": 8
     },
     {
@@ -347,8 +372,8 @@
       "githubRefs": [],
       "bytes": 2928,
       "degree": 2,
-      "x": 0.962917,
-      "y": 0.269797,
+      "x": 0.968583,
+      "y": 0.24869,
       "size": 12
     },
     {
@@ -359,8 +384,8 @@
       "githubRefs": [],
       "bytes": 1437,
       "degree": 2,
-      "x": -0.068242,
-      "y": -0.997669,
+      "x": -0.187381,
+      "y": -0.982287,
       "size": 8
     },
     {
@@ -371,8 +396,8 @@
       "githubRefs": [],
       "bytes": 673,
       "degree": 3,
-      "x": 0.203456,
-      "y": -0.979084,
+      "x": 0.062791,
+      "y": -0.998027,
       "size": 8
     },
     {
@@ -383,8 +408,27 @@
       "githubRefs": [],
       "bytes": 635,
       "degree": 3,
-      "x": 0.460065,
-      "y": -0.887885,
+      "x": 0.309017,
+      "y": -0.951057,
+      "size": 8
+    },
+    {
+      "id": "wiki/plans/2026-11-30-document-graphify-preview-scope-1712a981c0.md",
+      "label": "Document Graphify preview scope",
+      "type": "plan",
+      "aliases": [],
+      "githubRefs": [
+        {
+          "repository": "jfusco/accessibility-standards",
+          "kind": "issue",
+          "number": 65,
+          "url": "https://github.com/jfusco/accessibility-standards/issues/65"
+        }
+      ],
+      "bytes": 644,
+      "degree": 3,
+      "x": 0.535827,
+      "y": -0.844328,
       "size": 8
     },
     {
@@ -393,10 +437,10 @@
       "type": "index",
       "aliases": [],
       "githubRefs": [],
-      "bytes": 1092,
-      "degree": 5,
-      "x": 0.682553,
-      "y": -0.730836,
+      "bytes": 1353,
+      "degree": 6,
+      "x": 0.728969,
+      "y": -0.684547,
       "size": 12
     },
     {
@@ -405,10 +449,10 @@
       "type": "topic",
       "aliases": [],
       "githubRefs": [],
-      "bytes": 1499,
-      "degree": 17,
-      "x": 0.854419,
-      "y": -0.519584,
+      "bytes": 1751,
+      "degree": 20,
+      "x": 0.876307,
+      "y": -0.481754,
       "size": 8
     },
     {
@@ -419,8 +463,8 @@
       "githubRefs": [],
       "bytes": 1472,
       "degree": 4,
-      "x": 0.962917,
-      "y": -0.269797,
+      "x": 0.968583,
+      "y": -0.24869,
       "size": 8
     }
   ],
@@ -431,6 +475,13 @@
       "target": "wiki/topics/project-maintenance.md",
       "type": "topic",
       "relation": "topic"
+    },
+    {
+      "id": "12b6da0026f2ecd6",
+      "source": "wiki/topics/project-maintenance.md",
+      "target": "wiki/journal/2026-11-30-graphify-preview-scope.md",
+      "type": "link",
+      "relation": "link"
     },
     {
       "id": "181d74a3a3712873",
@@ -510,6 +561,13 @@
       "relation": "link"
     },
     {
+      "id": "61049c5e620701c8",
+      "source": "wiki/plans/2026-11-30-document-graphify-preview-scope-1712a981c0.md",
+      "target": "wiki/topics/project-maintenance.md",
+      "type": "topic",
+      "relation": "topic"
+    },
+    {
       "id": "67b14ab5ce11580b",
       "source": "wiki/topics/project-maintenance.md",
       "target": "wiki/journal/2026-11-30-apg-index-review-check.md",
@@ -531,6 +589,13 @@
       "relation": "topic"
     },
     {
+      "id": "79d0ceef515ec197",
+      "source": "wiki/plans/INDEX.md",
+      "target": "wiki/plans/2026-11-30-document-graphify-preview-scope-1712a981c0.md",
+      "type": "link",
+      "relation": "link"
+    },
+    {
       "id": "85ed48f1f3812c71",
       "source": "wiki/journal/2026-11-29-project-code-graph.md",
       "target": "wiki/topics/project-maintenance.md",
@@ -543,6 +608,20 @@
       "target": "wiki/plans/2026-11-29-keep-the-shared-graphify-code-map-current-3e6ea04e71.md",
       "type": "link",
       "relation": "link"
+    },
+    {
+      "id": "9cec0821215ef63a",
+      "source": "wiki/journal/2026-11-30-graphify-preview-scope.md",
+      "target": "wiki/plans/2026-11-30-document-graphify-preview-scope-1712a981c0.md",
+      "type": "plan",
+      "relation": "plan"
+    },
+    {
+      "id": "a432f333070e0cd5",
+      "source": "wiki/journal/2026-11-30-graphify-preview-scope.md",
+      "target": "wiki/topics/project-maintenance.md",
+      "type": "topic",
+      "relation": "topic"
     },
     {
       "id": "ab5fa95fd6b135bd",
