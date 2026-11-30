@@ -1,7 +1,8 @@
 ---
 topics: [project-maintenance]
 plans: [2026-11-29-record-the-verified-graphify-source-revision-167e57d57b.md]
-issues: ['https://github.com/JFusco/accessibility-standards/issues/38']
+issues: ['https://github.com/jfusco/accessibility-standards/issues/38']
+issue: 'https://github.com/jfusco/accessibility-standards/issues/38'
 ---
 
 # Record the verified Graphify revision
