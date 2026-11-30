@@ -1,8 +1,11 @@
+import json
 from pathlib import Path
 import runpy
 import unittest
 
-DocumentText = runpy.run_path(str(Path(__file__).with_name('source-scan.py')))['DocumentText']
+SCAN = runpy.run_path(str(Path(__file__).with_name('source-scan.py')))
+DocumentText = SCAN['DocumentText']
+ROOT = SCAN['ROOT']
 
 
 class DocumentTitleTest(unittest.TestCase):
@@ -34,6 +37,29 @@ class DocumentTitleTest(unittest.TestCase):
         legacy_parser.handle_data('here')
         legacy_parser.handle_endtag('title')
         self.assertEqual(legacy_parser.parts, parser.parts)
+
+
+class ApgIndexInventoryTest(unittest.TestCase):
+    """An index observation reports the manifest's record IDs; linked pages keep their own baselines."""
+
+    def test_index_locator_is_manifest_record_id_union(self):
+        coverage = json.loads((ROOT / 'src/coverage/aria-apg.yml').read_text())
+        baseline = json.loads((ROOT / 'sources/reviewed.json').read_text())
+        docs = SCAN['inventory']('full')
+        for table in ('patterns', 'practices'):
+            index_url = coverage[f'{table}_url']
+            union = {record_id for row in coverage[table] for record_id in row['record_ids']}
+            with self.subTest(index=index_url):
+                self.assertEqual(docs[index_url], {'': union})
+                self.assertIn(index_url, baseline)
+                for row in coverage[table]:
+                    linked = f"{index_url}{row['id']}/"
+                    self.assertIn(linked, docs, f'{linked} needs its own observation')
+                    self.assertIn(linked, baseline, f'{linked} needs its own reviewed digest')
+
+    def test_index_mode_observes_authority_roots_only(self):
+        authorities = json.loads((ROOT / 'src/sources.yml').read_text())['authorities']
+        self.assertEqual(set(SCAN['inventory']('index')), {entry['url'] for entry in authorities})
 
 
 if __name__ == '__main__':
