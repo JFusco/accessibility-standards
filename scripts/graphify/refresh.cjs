@@ -20,18 +20,23 @@ function mappedCommit() {
   return JSON.parse(readFileSync('graphify-out/graph.json', 'utf8')).built_at_commit;
 }
 
+// A topology-preserving edit still needs a snapshot tied to the verified commit.
+function rebuildMap(head, readCommit = mappedCommit, run = execFileSync) {
+  run('graphify', ['update', '.', '--force'], { stdio: 'inherit' });
+  if (readCommit() !== head) {
+    run('graphify', ['extract', '.', '--code-only', '--force'], { stdio: 'inherit' });
+    run('graphify', ['cluster-only', '.', '--no-label'], { stdio: 'inherit' });
+  }
+}
+
 function refresh(head) {
   if (!refreshNeeded(mappedCommit(), head)) {
     console.log('The tracked Graphify map covers the current source.');
     return false;
   }
 
-  execFileSync('graphify', ['update', '.', '--force'], { stdio: 'inherit' });
+  rebuildMap(head);
   const paths = changedPaths('HEAD');
-  if (paths.length === 0) {
-    console.log('Graphify found no topology or artifact changes.');
-    return false;
-  }
   if (!mapOnly(paths) || mappedCommit() !== head) {
     throw new Error('Graphify output must be confined to tracked map files and identify the checked-out revision.');
   }
@@ -47,4 +52,4 @@ if (require.main === module) {
   else process.stdout.write(output);
 }
 
-module.exports = { refreshNeeded };
+module.exports = { refreshNeeded, rebuildMap };
