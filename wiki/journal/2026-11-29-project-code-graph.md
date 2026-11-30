@@ -1,7 +1,8 @@
 ---
 topics: [project-maintenance]
 plans: [2026-11-29-keep-the-shared-graphify-code-map-current-3e6ea04e71.md]
-issues: ['https://github.com/JFusco/accessibility-standards/issues/35']
+issues: ['https://github.com/jfusco/accessibility-standards/issues/35']
+issue: 'https://github.com/jfusco/accessibility-standards/issues/35'
 ---
 
 # Keep the shared Graphify code map current
