@@ -1,15 +1,16 @@
-# Graph Report - accessibility-standards  (2026-11-29)
+# Graph Report - accessibility-standards  (2026-11-30)
 
 ## Corpus Check
-- cluster-only mode — file stats not available
+- 52 files · ~27,460 words
+- Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 499 nodes · 1258 edges · 16 communities (15 shown, 1 thin omitted)
-- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 151 edges (avg confidence: 0.85)
+- 500 nodes · 1260 edges · 15 communities (14 shown, 1 thin omitted)
+- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 152 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2773a43f`
+- Built from commit: `0cb59175`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -25,7 +26,6 @@
 - source-scan.py
 - reconcile-merges.cjs
 - semantic-release-notes.cjs
-- dates.cjs
 - serve-graph.cjs
 - validate_pr_body.cjs
 - registry-readiness.cjs
@@ -46,35 +46,35 @@
 ## Surprising Connections (you probably didn't know these)
 - `buildDistribution()` --calls--> `validateStandards()`  [EXTRACTED]
   lib/build.mjs → lib/validate.mjs
+- `resolveUiPatterns()` --calls--> `resolveUiPatternBindings()`  [EXTRACTED]
+  lib/ui-design-brain.mjs → lib/compile-applicability.mjs
+- `buildArtifacts()` --calls--> `compileApplicability()`  [EXTRACTED]
+  lib/render.mjs → lib/compile-applicability.mjs
 - `uiDesignBrainBindingDigest()` --calls--> `digest()`  [EXTRACTED]
   lib/provenance.mjs → lib/digest.mjs
 - `artifactDigestMap()` --calls--> `digest()`  [EXTRACTED]
   lib/render.mjs → lib/digest.mjs
-- `buildArtifacts()` --calls--> `compileApplicability()`  [EXTRACTED]
-  lib/render.mjs → lib/compile-applicability.mjs
-- `projection()` --calls--> `validateStandards()`  [EXTRACTED]
-  lib/sync.mjs → lib/validate.mjs
 
 ## Import Cycles
 - None detected.
 
-## Communities (16 total, 1 thin omitted)
+## Communities (15 total, 1 thin omitted)
 
 ### Community 0 - "sync.mjs"
 Cohesion: 0.07
 Nodes (62): [command, ...args], buildDistribution(), buildProjectionManifest(), guidance, initConsumer(), resolveContract(), buildLaneCoverage(), canonicalize() (+54 more)
 
 ### Community 1 - "common.cjs"
-Cohesion: 0.07
-Nodes (61): fs, main(), parse(), path, archive(), cell(), ensureIndex(), fromArgs() (+53 more)
+Cohesion: 0.05
+Nodes (81): fs, main(), parse(), path, archive(), cell(), ensureIndex(), fromArgs() (+73 more)
 
 ### Community 2 - "on-merge-sync.cjs"
-Cohesion: 0.09
-Nodes (48): fs, main(), path, { spawnSync }, substantive(), fieldSpan(), frontmatterProblems(), keyPattern() (+40 more)
+Cohesion: 0.14
+Nodes (33): slugify(), fieldSpan(), keyPattern(), list(), parseListLiteral(), quote(), render(), scalar() (+25 more)
 
 ### Community 3 - "publish-refresh.cjs"
 Cohesion: 0.06
-Nodes (32): git(), readReleaseCommits(), { spawnSync }, validateReleaseCommit(), validateReleaseCommits(), changedPaths(), { execFileSync }, files (+24 more)
+Nodes (33): git(), readReleaseCommits(), { spawnSync }, validateReleaseCommit(), validateReleaseCommits(), changedPaths(), { execFileSync }, files (+25 more)
 
 ### Community 4 - "validate.mjs"
 Cohesion: 0.12
@@ -82,11 +82,11 @@ Nodes (42): assertExactKeys(), assertObservedValueType(), assertValueType(), com
 
 ### Community 5 - "audit-plan-candidates.cjs"
 Cohesion: 0.10
-Nodes (39): audit(), branchIssueNumbers(), classify(), distinctiveTitleWords(), { execFileSync }, extractPaths(), findPrForMergeSubject(), fmtCommit() (+31 more)
+Nodes (43): audit(), branchIssueNumbers(), classify(), distinctiveTitleWords(), { execFileSync }, extractPaths(), findPrForMergeSubject(), fmtCommit() (+35 more)
 
 ### Community 6 - "routing.cjs"
-Cohesion: 0.14
-Nodes (27): main(), parseArgs(), usage(), adjacency(), edgeCost(), edgeKey(), edgeType(), EVIDENCE_TYPE_PRIORITY (+19 more)
+Cohesion: 0.11
+Nodes (30): fs, main(), path, { spawnSync }, frontmatterProblems(), adjacency(), edgeCost(), edgeKey() (+22 more)
 
 ### Community 7 - "viewer.js"
 Cohesion: 0.19
@@ -103,10 +103,6 @@ Nodes (17): require, root, remoteSlug(), collectPulls(), copyWikiForDryRun(), { 
 ### Community 10 - "semantic-release-notes.cjs"
 Cohesion: 0.25
 Nodes (9): filterReleaseCommits(), analyzeCommits(), classify(), clean(), compareText(), generateNotes(), GROUPS, plural() (+1 more)
-
-### Community 11 - "dates.cjs"
-Cohesion: 0.31
-Nodes (12): today(), dateFromPlanBasename(), dateFromSessionPath(), evidenceDates(), fileMtimeDate(), fs, gitCommitDate(), inferPlanDate() (+4 more)
 
 ### Community 12 - "serve-graph.cjs"
 Cohesion: 0.22
@@ -126,17 +122,17 @@ Nodes (3): fs, main(), waitForRegistry()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `repoRoot()` connect `audit-plan-candidates.cjs` to `common.cjs`, `on-merge-sync.cjs`, `routing.cjs`, `reconcile-merges.cjs`, `serve-graph.cjs`?**
+- **Why does `repoRoot()` connect `common.cjs` to `on-merge-sync.cjs`, `audit-plan-candidates.cjs`, `routing.cjs`, `reconcile-merges.cjs`, `serve-graph.cjs`?**
   _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **Should `sync.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.06978253813696851 - nodes in this community are weakly interconnected._
 - **Why does `validateStandards()` connect `validate.mjs` to `sync.mjs`?**
   _High betweenness centrality (0.023) - this node is a cross-community bridge._
 - **Should `common.cjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.07199297629499561 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.053763440860215055 - nodes in this community are weakly interconnected._
 - **Why does `buildArtifacts()` connect `sync.mjs` to `validate.mjs`?**
   _High betweenness centrality (0.018) - this node is a cross-community bridge._
 - **Should `on-merge-sync.cjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.09084556254367575 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.14444444444444443 - nodes in this community are weakly interconnected._
 - **Should `publish-refresh.cjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.0596078431372549 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.058823529411764705 - nodes in this community are weakly interconnected._
