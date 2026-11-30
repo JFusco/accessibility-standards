@@ -29,3 +29,7 @@ This managed block was installed for Codex, Cursor, and Claude (via `@AGENTS.md`
 5. Commit only the issue scope with a conventional subject and push the issue branch. Use the canonical PR template, include `Closes #<issue>`, record actual checks and risk, run `pnpm lint:pr`, then read the saved PR and head back.
 6. For board-delivered work the Office owns current-head verification, merge and closeout. Outside the Office, merge when authorized after the applicable checks and independent review pass. Pin Courier and retained Dependabot PRs merge through the Office. The release workflow publishes qualifying changes from main.
 7. After a PR ships, verify the merged PR identity and head, issue closure and board status. Fast-forward the primary checkout. Remove the delivery's clean linked worktree, local branch, remote branch and temporary files after confirming their tips match the shipped head. Preserve a dirty worktree, advanced branch or retained review evidence and report it. Never remove the primary checkout.
+
+## Graphify repository workflow
+
+Use the [Graphify skill](.agents/skills/graphify/SKILL.md) for maintained code in bin/, lib/, scripts/. GitHub refreshes the shared code map after mapped source reaches main. The canonical map-only PR merges after its current-head checks pass.

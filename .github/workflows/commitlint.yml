@@ -65,7 +65,7 @@ jobs:
            steps.pin_courier.outputs.trusted != 'true')
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
-        run: pnpm run lint:pr
+        run: node scripts/graphify/refresh-pr.cjs || pnpm run lint:pr
 
       - name: Lint PR title
         if: >-

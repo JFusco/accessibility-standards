@@ -5,4 +5,5 @@ Executed-plan bodies are archived beside this file. Every historical candidate r
 | Date | Plan | Status | Evidence | Topics |
 | --- | --- | --- | --- | --- |
 | 2026-11-23 | [issue](./2026-11-23-issue-d1ddd2d68c.md) | partial | scripts/verify-packed-consumer.mjs | standalone-contracts <!-- plan:d1ddd2d68cdf4585eff4e0d342db2e2a8ee56a992d8589e6d18d0568f76dfb94 --> |
+| 2026-11-29 | [Keep the shared Graphify code map current](./2026-11-29-keep-the-shared-graphify-code-map-current-3e6ea04e71.md) | implemented | .github/workflows/graphify-refresh.yml | project-maintenance <!-- plan:3e6ea04e71fffea9c70d3fc49e98cad78bc96d8d2d147e2ebfff5a20ed5daab9 --> |
 <!-- wiki-plan-rows -->
