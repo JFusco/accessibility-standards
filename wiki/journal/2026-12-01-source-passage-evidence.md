@@ -1,5 +1,7 @@
 ---
 topics: [project-maintenance]
+issue: 'https://github.com/jfusco/accessibility-standards/issues/71'
+issues: ['https://github.com/jfusco/accessibility-standards/issues/71']
 ---
 
 # Retain source passage evidence
