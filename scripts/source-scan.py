@@ -248,6 +248,7 @@ def main():
             row['structural_change'] = sha(json.dumps(scope, sort_keys=True, separators=(',', ':')))
             if accepted:
                 row['reviewed_representation'] = accepted['document']['representation']
+                row['reviewed_origin'] = accepted['origin']
         evidence.append({'observation': row, 'observed': version, 'reviewed': accepted, 'expectedLinks': expected_links})
         observed.append(row)
     write_metadata(args.output, {'mode': args.mode, 'documents': observed})

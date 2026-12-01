@@ -130,6 +130,7 @@ class PassageEvidenceTest(unittest.TestCase):
                         self.assertNotIn('structural_change', row)
                     else:
                         self.assertRegex(row['structural_change'], r'^[a-f0-9]{64}$')
+                        self.assertEqual(row['reviewed_origin'], accepted['origin'])
                     manifest = json.loads((directory / f'evidence-{attempt}.json').read_text())
                     comparison, = manifest['documents']
                     self.assertEqual(comparison['reviewed'], accepted)

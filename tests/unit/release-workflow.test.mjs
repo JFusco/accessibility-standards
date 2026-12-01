@@ -196,18 +196,21 @@ ${shell}`], { cwd: root, encoding: 'utf8', env: { ...process.env, MODE: 'full', 
   }
 });
 
-test('a structural recurrence reopens its prior issue after a different accepted representation', async t => {
+test('a structural recurrence reopens its issue after the same bytes are accepted under a new observation', async t => {
   const scan = await reconcile(t);
   const url = 'https://www.w3.org/WAI/ARIA/apg/patterns/';
   const row = { url, status: 'current', baseline: 'text-digest', sha256: 'text-digest', missing_anchors: [],
-    locators: { '': ['pattern.example'] }, structural_change: 'structure', reviewed_representation: 'first-baseline' };
+    locators: { '': ['pattern.example'] }, structural_change: 'structure', reviewed_representation: 'same-baseline',
+    reviewed_origin: { run: 40, attempt: 1, revision: 'a'.repeat(40) } };
   const [{ body: initial }] = await scan('full', row);
   const closed = { number: 71, state: 'closed', user: scannerAuthor, body: initial.body };
   assert.deepEqual(await scan('full', row, [closed], '2'), []);
-  const repeated = { ...row, reviewed_representation: 'second-baseline' };
+  const repeated = { ...row, reviewed_origin: { ...row.reviewed_origin, run: 42 } };
   const [{ body: reopened }] = await scan('full', repeated, [closed], '3');
   assert.equal(reopened.state, 'open');
   assert.match(reopened.body, /Original scan evidence.*runs\/1/);
-  assert.match(reopened.body, /Reviewed representation: second-baseline/);
+  assert.match(reopened.body, /Reviewed representation: same-baseline/);
+  assert.match(reopened.body, /^Reviewed observation: 42\/1 at /m);
+  assert.match(reopened.body, /Reviewed observation: 40\/1 at /);
   assert.deepEqual(await scan('full', repeated, [{ ...closed, state: 'open', body: reopened.body }], '4'), []);
 });

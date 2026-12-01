@@ -40,7 +40,7 @@ export function preserveOriginalScan(body, previous) {
   const displacedBinding = activeEvidence.exec(previous)?.[1];
   const prior = previous.split('\n').filter(line => history.test(line));
   if (displacedLink) {
-    const details = previous.split('\n').filter(line => /^(?:Reviewed digest: |Observed digest: |Retrieval error: |Missing anchors: |Structural observation: |Reviewed representation: |- https:\/\/)/.test(line));
+    const details = previous.split('\n').filter(line => /^(?:Reviewed digest: |Observed digest: |Retrieval error: |Missing anchors: |Structural observation: |Reviewed representation: |Reviewed observation: |- https:\/\/)/.test(line));
     prior.push('<!-- source-evidence-history:' + JSON.stringify({
       link: displacedLink, binding: displacedBinding ? JSON.parse(displacedBinding) : null, details,
     }) + ' -->');
