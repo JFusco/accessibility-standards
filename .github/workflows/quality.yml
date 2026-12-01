@@ -84,4 +84,6 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Run complete non-fixing quality gate
         if: steps.scope.outputs.full == 'true'
+        env:
+          SOURCE_REVIEW_BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
         run: pnpm run verify:ci

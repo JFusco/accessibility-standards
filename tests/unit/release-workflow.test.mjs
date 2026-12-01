@@ -8,6 +8,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const workflow = new URL('../../.github/workflows/release.yml', import.meta.url);
+const freshnessWorkflow = new URL('../../.github/workflows/standards-freshness.yml', import.meta.url);
 const releaseConfig = new URL('../../.releaserc.cjs', import.meta.url);
 const packageFile = new URL('../../package.json', import.meta.url);
 const packedConsumerVerifier = new URL('../../scripts/verify-packed-consumer.mjs', import.meta.url);
@@ -28,7 +29,18 @@ async function ghFixture(t) {
   await writeFile(join(directory, 'gh'), `#!/usr/bin/env node
 const fs = require('node:fs');
 const args = process.argv.slice(2);
-if (args.includes('--paginate')) {
+if (args.some(arg => arg.endsWith('/actions/runs/17/artifacts'))) {
+  require('node:assert/strict').deepEqual(args, [
+    'api', '--method', 'GET', 'repos/JFusco/accessibility-standards/actions/runs/17/artifacts',
+    '-f', 'name=standards-observations', '--paginate', '--jq',
+    '.artifacts[] | select(.name == "standards-observations") | .id',
+  ]);
+  const page = JSON.parse(process.env.GH_FIXTURE_ARTIFACTS);
+  if (!page) process.exit(1);
+  for (const artifact of page.artifacts.filter(item => item.name === 'standards-observations')) {
+    console.log(artifact.id);
+  }
+} else if (args.includes('--paginate')) {
   process.stdout.write(process.env.GH_FIXTURE_ISSUES);
 } else {
   const body = JSON.parse(fs.readFileSync(0, 'utf8'));
@@ -54,7 +66,9 @@ async function reconcile(t) {
     await writeFile(scan, JSON.stringify({ mode, documents: [row] }));
     execFileSync(process.execPath, ['scripts/source-issues.mjs', scan], {
       cwd: root,
-      env: { ...fixture.env, GH_FIXTURE_ISSUES: JSON.stringify([issues]), GITHUB_RUN_ID: runId },
+      env: { ...fixture.env, GH_FIXTURE_ISSUES: JSON.stringify([issues]), GITHUB_RUN_ID: runId,
+        GITHUB_RUN_ATTEMPT: '1', GITHUB_SHA: 'a'.repeat(40),
+        EVIDENCE_ARTIFACT_ID: runId, EVIDENCE_ARTIFACT_DIGEST: 'b'.repeat(64) },
     });
     return fixture.writes();
   };
@@ -79,6 +93,35 @@ test('release metadata matches the public GitHub repository and version policy',
   assert.match(config, /\{ breaking: true, release: 'major' \}/);
   assert.match(config, /\{ type: 'feat', release: 'minor' \}/);
   assert.match(config, /assets: \['CHANGELOG\.md', 'package\.json'/);
+});
+
+test('freshness reruns restore a missing compatibility report and preserve an existing report', async t => {
+  const source = await readFile(freshnessWorkflow, 'utf8');
+  assert.match(source, /^  actions: read$/m);
+  const lookup = /id: compatibility\n[^]*?run: \|\n((?: {10}[^\n]*\n)+)/.exec(source);
+  const archive = /id: evidence\n[\s\S]*?name: standards-evidence-\$\{\{ github\.run_attempt \}\}/.exec(source);
+  const compatibilityUpload = /if: steps\.compatibility\.outputs\.missing == 'true'\n\s+with:\n\s+name: standards-observations\n\s+path: \$\{\{ runner\.temp \}\}\/standards-scan\.json\n\s+if-no-files-found: error\n/.exec(source);
+  assert.ok(lookup && archive && compatibilityUpload);
+  assert.ok(lookup.index < archive.index && archive.index < compatibilityUpload.index
+    && compatibilityUpload.index < source.indexOf('name: Reconcile source review issues'));
+
+  const fixture = await ghFixture(t);
+  const output = join(fixture.directory, 'output');
+  const previous = { id: 44, name: 'standards-observations', digest: 'sha256:' + 'a'.repeat(64) };
+  for (const [artifacts, expectedStatus, expectedOutput] of [
+    [[{ id: 45, name: 'standards-evidence-1' }], 0, 'missing=true\n'],
+    [[previous], 0, ''],
+    [null, 1, ''],
+  ]) {
+    await writeFile(output, '');
+    const result = spawnSync('bash', ['-e', '-c', lookup[1].replace(/^ {10}/gm, '')], {
+      cwd: root,
+      env: { ...fixture.env, GITHUB_RUN_ID: '17', GITHUB_RUN_ATTEMPT: '2', GITHUB_OUTPUT: output,
+        GH_FIXTURE_ARTIFACTS: JSON.stringify(artifacts && { artifacts }) },
+    });
+    assert.equal(result.status, expectedStatus, result.stderr?.toString());
+    assert.equal(await readFile(output, 'utf8'), expectedOutput);
+  }
 });
 
 test('a recurring retrieval failure reopens its review issue once', async t => {
@@ -134,4 +177,40 @@ test('notification failure directs recovery through the release notifier', async
     args: ['api', '--method', 'POST', 'repos/JFusco/renovate-config/dispatches', '--input', '-'],
     body: releasePayload({ publisher: fixture.env.GITHUB_REPOSITORY, name, version, revision }),
   }]);
+});
+
+test('production source bytes are staged only with an explicit capture flag', async t => {
+  const fixture = await ghFixture(t);
+  const path = new URL('../../.github/workflows/standards-freshness.yml', import.meta.url);
+  const source = await readFile(path, 'utf8');
+  assert.match(source, /CAPTURE_ENABLED: \$\{\{ vars\.ACCESSIBILITY_SOURCE_CAPTURE_ENABLED \}\}/);
+  const shell = source.match(/- name: Compare official documents and locators\n[\s\S]+?run: \|\n((?: {10}[^\n]*\n)+)/)[1].replace(/^ {10}/gm, '');
+  for (const enabled of ['', 'false', 'true']) {
+    const result = spawnSync('bash', ['-e', '-c', `python3() { echo "python $*"; }
+node() { echo "node $*"; }
+${shell}`], { cwd: root, encoding: 'utf8', env: { ...process.env, MODE: 'full', CAPTURE_ENABLED: enabled, RUNNER_TEMP: fixture.directory } });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout.includes('--capture-output'), enabled === 'true');
+    assert.equal(result.stdout.includes('node scripts/seal-source-capture.mjs'), enabled === 'true');
+    assert.match(result.stdout, /--evidence-output/);
+  }
+});
+
+test('a structural recurrence reopens its issue after the same bytes are accepted under a new observation', async t => {
+  const scan = await reconcile(t);
+  const url = 'https://www.w3.org/WAI/ARIA/apg/patterns/';
+  const row = { url, status: 'current', baseline: 'text-digest', sha256: 'text-digest', missing_anchors: [],
+    locators: { '': ['pattern.example'] }, structural_change: 'structure', reviewed_representation: 'same-baseline',
+    reviewed_origin: { run: 40, attempt: 1, revision: 'a'.repeat(40) } };
+  const [{ body: initial }] = await scan('full', row);
+  const closed = { number: 71, state: 'closed', user: scannerAuthor, body: initial.body };
+  assert.deepEqual(await scan('full', row, [closed], '2'), []);
+  const repeated = { ...row, reviewed_origin: { ...row.reviewed_origin, run: 42 } };
+  const [{ body: reopened }] = await scan('full', repeated, [closed], '3');
+  assert.equal(reopened.state, 'open');
+  assert.match(reopened.body, /Original scan evidence.*runs\/1/);
+  assert.match(reopened.body, /Reviewed representation: same-baseline/);
+  assert.match(reopened.body, /^Reviewed observation: 42\/1 at /m);
+  assert.match(reopened.body, /Reviewed observation: 40\/1 at /);
+  assert.deepEqual(await scan('full', repeated, [{ ...closed, state: 'open', body: reopened.body }], '4'), []);
 });
