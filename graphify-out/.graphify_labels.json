@@ -7,11 +7,9 @@
   "5": "audit-plan-candidates.cjs",
   "6": "routing.cjs",
   "7": "viewer.js",
-  "8": "source-scan.py",
   "9": "reconcile-merges.cjs",
   "10": "semantic-release-notes.cjs",
   "12": "serve-graph.cjs",
   "13": "validate_pr_body.cjs",
-  "14": "registry-readiness.cjs",
   "15": "routing.js"
 }
