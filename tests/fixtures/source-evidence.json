@@ -1,0 +1,9 @@
+{
+  "url": "https://www.w3.org/TR/example/",
+  "html": "<p>😀 lead</p><h2 id='scope'>Target</h2><p>Before</p><h3>Nested</h3><p>Kept</p><h2>Peer</h2><p>Tail</p>",
+  "locators": { "scope": ["example.scope"] },
+  "text": "😀 lead Target Before Nested Kept Peer Tail",
+  "passage": "Target Before Nested Kept",
+  "start": 7,
+  "end": 32
+}

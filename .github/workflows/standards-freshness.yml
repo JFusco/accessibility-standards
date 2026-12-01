@@ -10,6 +10,7 @@ on:
         options: [index, full]
         default: full
 permissions:
+  actions: read
   contents: read
   issues: write
 concurrency:
@@ -26,10 +27,39 @@ jobs:
       - name: Compare official documents and locators
         env:
           MODE: ${{ inputs.mode || (github.event.schedule == '47 13 * * 1' && 'full') || 'index' }}
+          CAPTURE_ENABLED: ${{ vars.ACCESSIBILITY_SOURCE_CAPTURE_ENABLED }}
         run: |
           python3 scripts/source-scan.selftest.py
-          python3 scripts/source-scan.py --mode "$MODE" --output "$RUNNER_TEMP/standards-scan.json"
+          capture_args=()
+          if [[ "$CAPTURE_ENABLED" == true ]]; then
+            trap 'rm -f -- "$RUNNER_TEMP/standards-capture.private.json"' EXIT
+            capture_args=(--capture-output "$RUNNER_TEMP/standards-capture.private.json")
+          fi
+          python3 scripts/source-scan.py --mode "$MODE" --output "$RUNNER_TEMP/standards-scan.json" --evidence-output "$RUNNER_TEMP/standards-evidence.json" "${capture_args[@]}"
+          if [[ "$CAPTURE_ENABLED" == true ]]; then
+            node scripts/seal-source-capture.mjs "$RUNNER_TEMP/standards-capture.private.json" sources/source-evidence-recipient.pem "$RUNNER_TEMP/standards-capture.sealed"
+          fi
+      - name: Check for the compatibility report
+        id: compatibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          artifacts="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+            -f name=standards-observations --paginate --jq '.artifacts[] | select(.name == "standards-observations") | .id')"
+          if [ -z "$artifacts" ]; then
+            echo 'missing=true' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: evidence
+        with:
+          name: standards-evidence-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/standards-scan.json
+            ${{ runner.temp }}/standards-evidence.json
+            ${{ runner.temp }}/standards-capture.sealed
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.compatibility.outputs.missing == 'true'
         with:
           name: standards-observations
           path: ${{ runner.temp }}/standards-scan.json
@@ -37,4 +67,6 @@ jobs:
       - name: Reconcile source review issues
         env:
           GH_TOKEN: ${{ github.token }}
+          EVIDENCE_ARTIFACT_ID: ${{ steps.evidence.outputs.artifact-id }}
+          EVIDENCE_ARTIFACT_DIGEST: ${{ steps.evidence.outputs.artifact-digest }}
         run: node scripts/source-issues.mjs "$RUNNER_TEMP/standards-scan.json"
