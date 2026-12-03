@@ -1,5 +1,7 @@
 ---
 topics: [project-maintenance]
+issue: 'https://github.com/jfusco/accessibility-standards/issues/79'
+issues: ['https://github.com/jfusco/accessibility-standards/issues/79']
 ---
 # Accept the December HTML Standard baseline
 
