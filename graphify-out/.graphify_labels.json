@@ -1,7 +1,6 @@
 {
   "0": "sync.mjs",
   "1": "common.cjs",
-  "2": "on-merge-sync.cjs",
   "3": "publish-refresh.cjs",
   "4": "validate.mjs",
   "5": "audit-plan-candidates.cjs",
