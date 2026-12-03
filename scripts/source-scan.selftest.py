@@ -2,6 +2,7 @@ import copy
 import json
 import os
 from pathlib import Path
+import re
 import runpy
 import subprocess
 import sys
@@ -30,6 +31,31 @@ def scan_fixture(directory, responses, locators, baseline, attempt, reviewed=Non
                      fetch_html=lambda url: (responses[url], url), apg_coverage=lambda: {}),
           patch.dict(os.environ, origin), patch.object(sys, 'argv', args)):
         SCAN['main']()
+
+
+def retained_receipt(url, html, locators):
+    document, _ = describe(html, url, locators)
+    return {
+        'kind': 'retained-root-observation',
+        'source': url,
+        'binding': {
+            'origin': {'run': 5, 'attempt': 1, 'revision': 'a' * 40},
+            'locators': locators,
+            'document': {**document, 'edition': None},
+        },
+        'archive': {'name': 'standards-observations', 'artifact': 42, 'sha256': sha('report archive')},
+        'collectedAt': '2026-11-30T14:17:41Z',
+        'acquisition': {'job': 'fixture-job'},
+    }
+
+
+def write_retained_receipt(directory, receipt):
+    data = json.dumps(receipt, sort_keys=True)
+    key = sha(data)
+    retained = directory / 'sources' / 'retained'
+    retained.mkdir(parents=True, exist_ok=True)
+    (retained / f'{key}.json').write_bytes(data.encode('utf-8'))
+    return {**copy.deepcopy(receipt['binding']), 'retainedCopy': key}
 
 
 class DocumentTitleTest(unittest.TestCase):
@@ -270,6 +296,123 @@ class PassageEvidenceTest(unittest.TestCase):
                 else:
                     with self.assertRaisesRegex(ValueError, 'requires (a reviewed evidence binding|historical evidence)'):
                         SCAN['validate_changed_scope'](current, prior, head, base, inventory)
+
+    def test_retained_receipt_must_exist_and_match_its_digest(self):
+        url = 'https://html.spec.whatwg.org/'
+        receipt = retained_receipt(url, '<p>Example words</p>', {'': ['example.root']})
+        validate = SCAN['validate_reviewed_records']
+        with TemporaryDirectory() as temp, patch.dict(validate.__globals__, ROOT=Path(temp)):
+            directory = Path(temp)
+            binding = write_retained_receipt(directory, receipt)
+            records = {url: binding}
+            baseline = {url: binding['document']['sha256']}
+            self.assertEqual(validate(records, baseline), records)
+            file = directory / 'sources' / 'retained' / (binding['retainedCopy'] + '.json')
+            file.write_bytes(file.read_bytes() + b'\n')
+            with self.assertRaises(ValueError):
+                validate(records, baseline)
+            file.unlink()
+            with self.assertRaises(ValueError):
+                validate(records, baseline)
+
+    def test_retained_receipt_must_match_the_registry(self):
+        url = 'https://html.spec.whatwg.org/'
+        receipt = retained_receipt(url, '<p>Example words</p>', {'': ['example.root']})
+        validate = SCAN['validate_reviewed_records']
+        with TemporaryDirectory() as temp, patch.dict(validate.__globals__, ROOT=Path(temp)):
+            directory = Path(temp)
+            binding = write_retained_receipt(directory, receipt)
+            baseline = {url: binding['document']['sha256']}
+            capture = {**binding['origin'], 'artifact': 43, 'sha256': sha('sealed archive')}
+            with self.assertRaises(ValueError):
+                validate({url: {**binding, 'capture': capture}}, baseline)
+            for attempt in (2, True):
+                with self.subTest(receipt_attempt=attempt):
+                    receipt['binding']['origin']['attempt'] = attempt
+                    conflicting = write_retained_receipt(directory, receipt)
+                    conflicting['origin']['attempt'] = binding['origin']['attempt']
+                    with self.assertRaises(ValueError):
+                        validate({url: conflicting}, baseline)
+
+    def test_retained_receipt_requires_complete_root_and_acquisition_metadata(self):
+        url = 'https://html.spec.whatwg.org/'
+        html, scope = '<p id="extra">Example words</p>', {'': ['example.root']}
+        receipt = retained_receipt(url, html, scope)
+        extra = retained_receipt(url, html, {**scope, 'extra': ['example.extra']})
+        baseline = {url: receipt['binding']['document']['sha256']}
+        validate = SCAN['validate_reviewed_records']
+        with TemporaryDirectory() as temp, patch.dict(validate.__globals__, ROOT=Path(temp)):
+            for path, invalid in [
+                (('binding',), extra['binding']),
+                (('binding', 'document', 'passages', '', 'start'), 1),
+                (('binding', 'document', 'passages', '', 'sha256'), sha('Other words')),
+                (('binding', 'document', 'edition'), url + 'commit-snapshots/' + 'b' * 40 + '/'),
+                (('binding', 'document', 'resolved'), url + 'redirect/'),
+                (('collectedAt',), 'invalid timestamp'),
+                (('collectedAt',), True),
+                (('acquisition', 'job'), True),
+                (('acquisition', 'job'), '  '),
+                (('binding', 'document', 'passages'), []),
+                (('binding', 'document', 'passages'), None),
+                (('html',), '<p>Synthetic private body</p>'),
+                (('binding', 'document', 'html'), '<p>Synthetic private body</p>'),
+            ]:
+                with self.subTest(path=path, invalid=invalid):
+                    test = copy.deepcopy(receipt)
+                    value = test
+                    for key in path[:-1]:
+                        value = value[key]
+                    value[path[-1]] = invalid
+                    binding = write_retained_receipt(Path(temp), test)
+                    with self.assertRaisesRegex(ValueError, f' for {re.escape(url)}$'):
+                        validate({url: binding}, baseline)
+
+    def test_apg_indexes_cannot_use_text_only_retained_receipts(self):
+        validate = SCAN['validate_reviewed_records']
+        with TemporaryDirectory() as temp, patch.dict(validate.__globals__, ROOT=Path(temp)):
+            for url in sorted(SCAN['APG_INDEX']):
+                with self.subTest(url=url):
+                    receipt = retained_receipt(url, '<p>Example words</p>', {'': ['example.root']})
+                    binding = write_retained_receipt(Path(temp), receipt)
+                    with self.assertRaises(ValueError):
+                        validate({url: binding}, {url: binding['document']['sha256']})
+
+    def test_historical_private_copy_cannot_advance_a_baseline(self):
+        url = 'https://html.spec.whatwg.org/'
+        scope = {'': ['semantics.hidden-inert']}
+        previous = retained_receipt(url, '<p>Old words</p>', scope)
+        later = retained_receipt(url, '<p>Later words</p>', scope)
+        later['binding']['origin']['run'] = 6
+        prior_binding, later_binding = previous['binding'], later['binding']
+        old = {url: prior_binding['document']['sha256']}
+        new = {url: later_binding['document']['sha256']}
+        edition = url + 'commit-snapshots/' + 'b' * 40 + '/'
+        old_edition = {url: {**prior_binding, 'document': {**prior_binding['document'], 'edition': edition}}}
+        new_edition = {url: {**later_binding, 'document': {**later_binding['document'], 'edition': edition}}}
+        capture = {**later_binding['origin'], 'artifact': 43, 'sha256': sha('sealed archive')}
+        new_capture = {url: {**later_binding, 'capture': capture}}
+        validate = SCAN['validate_reviewed_records']
+        with TemporaryDirectory() as temp, patch.dict(validate.__globals__, ROOT=Path(temp)):
+            retained = {url: write_retained_receipt(Path(temp), previous)}
+            later_retained = {url: write_retained_receipt(Path(temp), later)}
+            for case, base, prior, head, current, allowed in [
+                ('bind existing baseline', old, {}, old, retained, True),
+                ('keep identical binding', old, retained, old, copy.deepcopy(retained), True),
+                ('replace existing binding', old, old_edition, old, retained, False),
+                ('bind a new baseline', {}, {}, new, later_retained, False),
+                ('advance an unbound baseline', old, {}, new, later_retained, False),
+                ('advance a bound baseline with a receipt', old, retained, new, later_retained, False),
+                ('advance with an edition', old, retained, new, new_edition, True),
+                ('advance with a sealed capture', old, retained, new, new_capture, True),
+            ]:
+                with self.subTest(case=case):
+                    validate(prior, base)
+                    validate(current, head)
+                    if allowed:
+                        SCAN['validate_changed_scope'](current, prior, head, base, {url: scope})
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'existing unbound baseline'):
+                            SCAN['validate_changed_scope'](current, prior, head, base, {url: scope})
 
     def test_checked_in_newly_accepted_bindings_cover_the_full_inventory(self):
         baseline = json.loads((ROOT / 'sources/reviewed.json').read_text())
