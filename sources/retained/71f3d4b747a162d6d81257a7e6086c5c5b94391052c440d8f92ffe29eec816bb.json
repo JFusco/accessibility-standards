@@ -1,0 +1,55 @@
+{
+  "kind": "retained-root-observation",
+  "source": "https://html.spec.whatwg.org/",
+  "binding": {
+    "origin": {
+      "run": 46427894037,
+      "attempt": 1,
+      "revision": "c8f0ba830fc69376e60db752afbbf20124e3498c"
+    },
+    "locators": {
+      "": [
+        "semantics.hidden-inert"
+      ]
+    },
+    "document": {
+      "sha256": "f1c1956d4009d66a4b81369746b75c8cd2305b3f97e9f3e5ebf10622f5ddf678",
+      "representation": "01bec9cda330db2391696e7dd1dab0a981da58d7a0dfaa4229e88cc32d5bbf86",
+      "passages": {
+        "": {
+          "ids": [
+            "semantics.hidden-inert"
+          ],
+          "start": 0,
+          "end": 4544331,
+          "sha256": "f1c1956d4009d66a4b81369746b75c8cd2305b3f97e9f3e5ebf10622f5ddf678"
+        }
+      },
+      "links": [],
+      "linkAssociations": [],
+      "edition": null
+    }
+  },
+  "archive": {
+    "artifact": 15382581688,
+    "sha256": "e37065ca55be4c4dc2866b32b7ab51154c43f186221475dff79ff8fc052fa3df",
+    "name": "standards-observations"
+  },
+  "collectedAt": "2026-11-30T14:17:41Z",
+  "acquisition": {
+    "project": "accessibility-standards",
+    "job": "3719b589-1330-4fe6-b8fd-3e760da9c067",
+    "ticket": "GH-33",
+    "file": "live-spec/html-single-page.html"
+  },
+  "corroboration": [
+    {
+      "job": "ebc1c36c-bfb0-42b5-8a47-b80b0eb3dd68",
+      "file": "writer-checks-0e3817ef-b995-41c3-8434-ef7684b2369b/html-root.html"
+    },
+    {
+      "job": "ebc1c36c-bfb0-42b5-8a47-b80b0eb3dd68",
+      "file": "writer-checks-7e0310e5-7c8e-4c5a-94c6-a86fa0662788/html-index.html"
+    }
+  ]
+}

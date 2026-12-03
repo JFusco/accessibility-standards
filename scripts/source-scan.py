@@ -9,6 +9,7 @@ import re
 from urllib.parse import urldefrag, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from retained_root import verify_retained_root
 from source_document import APG_INDEX, DocumentText, apg_page_url, describe, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -147,7 +148,11 @@ def validate_reviewed_records(records, baseline):
         try:
             document, locators, origin = value['document'], value['locators'], value['origin']
             assert official(url) == url
-            if document['edition'] is None:
+            if 'retainedCopy' in value:
+                if url in APG_INDEX:
+                    raise ValueError('APG indexes cannot use a text-only retained root receipt')
+                verify_retained_root(ROOT, url, value)
+            elif document['edition'] is None:
                 archive = value['capture']
                 assert all(archive[name] == origin[name] for name in ('run', 'attempt', 'revision'))
                 assert type(archive['artifact']) is int and archive['artifact'] > 0 and digest.fullmatch(archive['sha256'])
@@ -176,7 +181,7 @@ def validate_reviewed_records(records, baseline):
                 assert passage['ids'] == ids and digest.fullmatch(passage['sha256'])
                 assert type(passage['start']) is int and type(passage['end']) is int
                 assert 0 <= passage['start'] < passage['end']
-        except (AssertionError, KeyError, TypeError, ValueError) as error:
+        except (AssertionError, KeyError, OSError, TypeError, ValueError) as error:
             raise ValueError(f'Reviewed evidence does not match the accepted source identity and locators for {url}') from error
     return records
 
@@ -191,6 +196,8 @@ def validate_changed_scope(current, previous, baseline, previous_baseline, contr
             continue
         if binding is None:
             raise ValueError(f'Accepted source digest requires a reviewed evidence binding for {url}')
+        if binding.get('retainedCopy') and (previous_baseline.get(url) != digest or previous.get(url) is not None):
+            raise ValueError(f'A retained copy may only document an existing unbound baseline for {url}')
         if url in previous_baseline and previous_baseline[url] != digest and previous.get(url) is None:
             raise ValueError(f'Advancing the accepted source digest requires historical evidence for {url}')
         expected = {key: sorted(ids) for key, ids in contract_inventory.get(url, {}).items()}
