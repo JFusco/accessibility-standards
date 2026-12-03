@@ -1,9 +1,9 @@
 {
   "https://html.spec.whatwg.org/": {
     "origin": {
-      "run": 46427894037,
+      "run": 47116085415,
       "attempt": 1,
-      "revision": "c8f0ba830fc69376e60db752afbbf20124e3498c"
+      "revision": "1ebf3a720bda747155ecff52de09866865a3b9f6"
     },
     "locators": {
       "": [
@@ -11,22 +11,28 @@
       ]
     },
     "document": {
-      "sha256": "f1c1956d4009d66a4b81369746b75c8cd2305b3f97e9f3e5ebf10622f5ddf678",
-      "representation": "01bec9cda330db2391696e7dd1dab0a981da58d7a0dfaa4229e88cc32d5bbf86",
+      "sha256": "10458206614cfe7a979a1bf34078f307e8ce47be8cf2e837b1e21fa718a1ce9a",
+      "representation": "479748cf8d909038191cf7a1a79b162a6c318c224555abf06bb6d6ca2f5413eb",
       "passages": {
         "": {
           "ids": [
             "semantics.hidden-inert"
           ],
           "start": 0,
-          "end": 4544331,
-          "sha256": "f1c1956d4009d66a4b81369746b75c8cd2305b3f97e9f3e5ebf10622f5ddf678"
+          "end": 4552276,
+          "sha256": "10458206614cfe7a979a1bf34078f307e8ce47be8cf2e837b1e21fa718a1ce9a"
         }
       },
       "links": [],
       "linkAssociations": [],
       "edition": null
     },
-    "retainedCopy": "71f3d4b747a162d6d81257a7e6086c5c5b94391052c440d8f92ffe29eec816bb"
+    "capture": {
+      "run": 47116085415,
+      "attempt": 1,
+      "revision": "1ebf3a720bda747155ecff52de09866865a3b9f6",
+      "artifact": 15724616953,
+      "sha256": "fc8aa6f68e8671be6e2fe2baae29c9225fcb59a31f43b944bea04ff77422187f"
+    }
   }
 }
