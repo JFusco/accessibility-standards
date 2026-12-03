@@ -1,6 +1,7 @@
 ---
 topics: [project-maintenance]
-issue: 'https://github.com/JFusco/accessibility-standards/issues/81'
+issue: 'https://github.com/jfusco/accessibility-standards/issues/81'
+issues: ['https://github.com/jfusco/accessibility-standards/issues/81']
 ---
 # November HTML source evidence
 
