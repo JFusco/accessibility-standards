@@ -1,1 +1,32 @@
-{}
+{
+  "https://html.spec.whatwg.org/": {
+    "origin": {
+      "run": 46427894037,
+      "attempt": 1,
+      "revision": "c8f0ba830fc69376e60db752afbbf20124e3498c"
+    },
+    "locators": {
+      "": [
+        "semantics.hidden-inert"
+      ]
+    },
+    "document": {
+      "sha256": "f1c1956d4009d66a4b81369746b75c8cd2305b3f97e9f3e5ebf10622f5ddf678",
+      "representation": "01bec9cda330db2391696e7dd1dab0a981da58d7a0dfaa4229e88cc32d5bbf86",
+      "passages": {
+        "": {
+          "ids": [
+            "semantics.hidden-inert"
+          ],
+          "start": 0,
+          "end": 4544331,
+          "sha256": "f1c1956d4009d66a4b81369746b75c8cd2305b3f97e9f3e5ebf10622f5ddf678"
+        }
+      },
+      "links": [],
+      "linkAssociations": [],
+      "edition": null
+    },
+    "retainedCopy": "71f3d4b747a162d6d81257a7e6086c5c5b94391052c440d8f92ffe29eec816bb"
+  }
+}
