@@ -219,8 +219,8 @@ importers:
         specifier: 25.0.9
         version: 25.0.9(supports-color@7.2.0)
       ui-design-brain:
-        specifier: 1.18.9
-        version: 1.18.9
+        specifier: 1.18.10
+        version: 1.18.10
 
 packages:
 
@@ -1533,8 +1533,8 @@ packages:
     engines: {node: '>=0.8.0'}
     hasBin: true
 
-  ui-design-brain@1.18.9:
-    resolution: {integrity: sha512-TmkfYvZIYywhgWoLopTjZsQUrk3XMhMGMbeRk1S/BQyzUoMHRdFkkKnAvHTggEka4lHT30QoHE4GxDqRCsejCQ==}
+  ui-design-brain@1.18.10:
+    resolution: {integrity: sha512-aNPtkF4F6d9qnCAp+Zc2BVp2qYNjoiebEGorCr/mgC8hlAP7doXyXKOx781USZihhcZq+69gpARAhM4xDZUkQg==}
     engines: {node: '>=24.14.0'}
     hasBin: true
 
@@ -2915,7 +2915,7 @@ snapshots:
   uglify-js@3.19.3:
     optional: true
 
-  ui-design-brain@1.18.9: {}
+  ui-design-brain@1.18.10: {}
 
   undici@6.29.1: {}
 

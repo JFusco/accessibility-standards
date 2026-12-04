@@ -49,7 +49,7 @@ For checked-in files, create `accessibility-standards.config.json` with the inst
 
 Run `accessibility-standards sync --if-needed` to regenerate and `accessibility-standards check` in CI to detect drift. Sync verifies ownership and preserves locally modified files.
 
-Projects using UI Design Brain can also install `ui-design-brain@1.18.9` exactly and opt into the adapter. Pass canonical slugs. Inspect unresolved candidates before assigning a pattern.
+Projects using UI Design Brain can also install `ui-design-brain@1.18.10` exactly and opt into the adapter. Pass canonical slugs. Inspect unresolved candidates before assigning a pattern.
 
 ```js
 import { resolveUiPatterns } from 'accessibility-standards/ui-design-brain';

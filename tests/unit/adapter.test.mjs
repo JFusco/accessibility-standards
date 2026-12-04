@@ -21,7 +21,7 @@ test('adapter refuses a substituted manifest even with matching package metadata
   try {
     const pkg = join(directory,'node_modules/ui-design-brain');
     await mkdir(join(pkg,'skills/ui-design-brain'),{recursive:true});
-    await writeFile(join(pkg,'package.json'),'{"name":"ui-design-brain","version":"1.18.9"}');
+    await writeFile(join(pkg,'package.json'),'{"name":"ui-design-brain","version":"1.18.10"}');
     await writeFile(join(pkg,'skills/ui-design-brain/catalog-manifest.json'),'{}');
     await assert.rejects(resolveUiPatterns({}, {directory}),/pinned/);
   } finally { await rm(directory,{recursive:true,force:true}); }

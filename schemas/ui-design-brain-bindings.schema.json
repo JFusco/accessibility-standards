@@ -32,7 +32,7 @@
           "const": "ui-design-brain"
         },
         "package_version": {
-          "const": "1.18.9"
+          "const": "1.18.10"
         },
         "catalog_authority_version": {
           "const": "1.18.0"

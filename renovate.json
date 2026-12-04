@@ -3,6 +3,14 @@
   "extends": [
     "github>JFusco/renovate-config:maintenance"
   ],
+  "packageRules": [
+    {
+      "description": "The UI Design Brain adapter pin also changes the reviewed catalog binding contract.",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["ui-design-brain"],
+      "enabled": false
+    }
+  ],
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": [

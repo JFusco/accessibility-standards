@@ -2,7 +2,7 @@
   "version": 1,
   "source": {
     "package": "ui-design-brain",
-    "package_version": "1.18.9",
+    "package_version": "1.18.10",
     "catalog_authority_version": "1.18.0",
     "repository": "https://github.com/JFusco/ui-design-brain",
     "manifest_path": "skills/ui-design-brain/catalog-manifest.json",
