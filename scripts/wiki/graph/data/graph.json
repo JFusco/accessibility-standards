@@ -2,12 +2,12 @@
   "version": 1,
   "wikiRoot": "wiki",
   "counts": {
-    "nodes": 31,
-    "edges": 43,
+    "nodes": 33,
+    "edges": 48,
     "byType": {
       "index": 3,
-      "journal": 21,
-      "plan": 5,
+      "journal": 22,
+      "plan": 6,
       "topic": 2
     }
   },
@@ -39,8 +39,8 @@
       ],
       "bytes": 713,
       "degree": 1,
-      "x": 0.918958,
-      "y": 0.394356,
+      "x": 0.928368,
+      "y": 0.371662,
       "size": 8
     },
     {
@@ -64,8 +64,8 @@
       ],
       "bytes": 740,
       "degree": 1,
-      "x": 0.820763,
-      "y": 0.571268,
+      "x": 0.841254,
+      "y": 0.540641,
       "size": 8
     },
     {
@@ -83,8 +83,8 @@
       ],
       "bytes": 1083,
       "degree": 3,
-      "x": 0.688967,
-      "y": 0.724793,
+      "x": 0.723734,
+      "y": 0.690079,
       "size": 8
     },
     {
@@ -108,8 +108,8 @@
       ],
       "bytes": 542,
       "degree": 0,
-      "x": 0.528964,
-      "y": 0.848644,
+      "x": 0.580057,
+      "y": 0.814576,
       "size": 8
     },
     {
@@ -127,8 +127,8 @@
       ],
       "bytes": 773,
       "degree": 2,
-      "x": 0.347305,
-      "y": 0.937752,
+      "x": 0.415415,
+      "y": 0.909632,
       "size": 8
     },
     {
@@ -146,8 +146,8 @@
       ],
       "bytes": 945,
       "degree": 2,
-      "x": 0.151428,
-      "y": 0.988468,
+      "x": 0.235759,
+      "y": 0.971812,
       "size": 8
     },
     {
@@ -165,8 +165,8 @@
       ],
       "bytes": 1065,
       "degree": 1,
-      "x": -0.050649,
-      "y": 0.998717,
+      "x": 0.047582,
+      "y": 0.998867,
       "size": 8
     },
     {
@@ -184,8 +184,8 @@
       ],
       "bytes": 648,
       "degree": 3,
-      "x": -0.250653,
-      "y": 0.968077,
+      "x": -0.142315,
+      "y": 0.989821,
       "size": 8
     },
     {
@@ -203,8 +203,8 @@
       ],
       "bytes": 710,
       "degree": 3,
-      "x": -0.440394,
-      "y": 0.897805,
+      "x": -0.327068,
+      "y": 0.945001,
       "size": 8
     },
     {
@@ -222,8 +222,8 @@
       ],
       "bytes": 1159,
       "degree": 4,
-      "x": -0.612106,
-      "y": 0.790776,
+      "x": -0.5,
+      "y": 0.866025,
       "size": 8
     },
     {
@@ -247,8 +247,8 @@
       ],
       "bytes": 1207,
       "degree": 2,
-      "x": -0.758758,
-      "y": 0.651372,
+      "x": -0.654861,
+      "y": 0.75575,
       "size": 8
     },
     {
@@ -272,8 +272,8 @@
       ],
       "bytes": 1296,
       "degree": 3,
-      "x": -0.874347,
-      "y": 0.485302,
+      "x": -0.786053,
+      "y": 0.618159,
       "size": 8
     },
     {
@@ -291,8 +291,8 @@
       ],
       "bytes": 504,
       "degree": 0,
-      "x": -0.954139,
-      "y": 0.299363,
+      "x": -0.888835,
+      "y": 0.458227,
       "size": 8
     },
     {
@@ -316,8 +316,8 @@
       ],
       "bytes": 609,
       "degree": 0,
-      "x": -0.994869,
-      "y": 0.101168,
+      "x": -0.959493,
+      "y": 0.281733,
       "size": 8
     },
     {
@@ -341,8 +341,8 @@
       ],
       "bytes": 529,
       "degree": 0,
-      "x": -0.994869,
-      "y": -0.101168,
+      "x": -0.995472,
+      "y": 0.095056,
       "size": 8
     },
     {
@@ -360,8 +360,8 @@
       ],
       "bytes": 1389,
       "degree": 1,
-      "x": -0.954139,
-      "y": -0.299363,
+      "x": -0.995472,
+      "y": -0.095056,
       "size": 8
     },
     {
@@ -379,8 +379,8 @@
       ],
       "bytes": 504,
       "degree": 0,
-      "x": -0.874347,
-      "y": -0.485302,
+      "x": -0.959493,
+      "y": -0.281733,
       "size": 8
     },
     {
@@ -404,8 +404,8 @@
       ],
       "bytes": 825,
       "degree": 2,
-      "x": -0.758758,
-      "y": -0.651372,
+      "x": -0.888835,
+      "y": -0.458227,
       "size": 8
     },
     {
@@ -429,8 +429,27 @@
       ],
       "bytes": 803,
       "degree": 1,
-      "x": -0.612106,
-      "y": -0.790776,
+      "x": -0.786053,
+      "y": -0.618159,
+      "size": 8
+    },
+    {
+      "id": "wiki/journal/2026-12-03-pnpm-12.md",
+      "label": "Align the package manager with pnpm 12.26.0",
+      "type": "journal",
+      "aliases": [],
+      "githubRefs": [
+        {
+          "repository": "jfusco/accessibility-standards",
+          "kind": "issue",
+          "number": 93,
+          "url": "https://github.com/jfusco/accessibility-standards/issues/93"
+        }
+      ],
+      "bytes": 709,
+      "degree": 3,
+      "x": -0.654861,
+      "y": -0.75575,
       "size": 8
     },
     {
@@ -448,8 +467,8 @@
       ],
       "bytes": 504,
       "degree": 0,
-      "x": -0.440394,
-      "y": -0.897805,
+      "x": -0.5,
+      "y": -0.866025,
       "size": 8
     },
     {
@@ -467,8 +486,8 @@
       ],
       "bytes": 2503,
       "degree": 1,
-      "x": -0.250653,
-      "y": -0.968077,
+      "x": -0.327068,
+      "y": -0.945001,
       "size": 8
     },
     {
@@ -479,8 +498,8 @@
       "githubRefs": [],
       "bytes": 2928,
       "degree": 2,
-      "x": 0.97953,
-      "y": 0.201299,
+      "x": 0.981929,
+      "y": 0.189251,
       "size": 12
     },
     {
@@ -491,8 +510,8 @@
       "githubRefs": [],
       "bytes": 1437,
       "degree": 2,
-      "x": -0.050649,
-      "y": -0.998717,
+      "x": -0.142315,
+      "y": -0.989821,
       "size": 8
     },
     {
@@ -503,8 +522,8 @@
       "githubRefs": [],
       "bytes": 673,
       "degree": 3,
-      "x": 0.151428,
-      "y": -0.988468,
+      "x": 0.047582,
+      "y": -0.998867,
       "size": 8
     },
     {
@@ -515,8 +534,8 @@
       "githubRefs": [],
       "bytes": 635,
       "degree": 3,
-      "x": 0.347305,
-      "y": -0.937752,
+      "x": 0.235759,
+      "y": -0.971812,
       "size": 8
     },
     {
@@ -534,8 +553,8 @@
       ],
       "bytes": 644,
       "degree": 3,
-      "x": 0.528964,
-      "y": -0.848644,
+      "x": 0.415415,
+      "y": -0.909632,
       "size": 8
     },
     {
@@ -546,8 +565,20 @@
       "githubRefs": [],
       "bytes": 15330,
       "degree": 2,
-      "x": 0.688967,
-      "y": -0.724793,
+      "x": 0.580057,
+      "y": -0.814576,
+      "size": 8
+    },
+    {
+      "id": "wiki/plans/2026-12-04-upgrade-to-pnpm-12-26-0-663461ceff.md",
+      "label": "Upgrade to pnpm 12.26.0",
+      "type": "plan",
+      "aliases": [],
+      "githubRefs": [],
+      "bytes": 524,
+      "degree": 3,
+      "x": 0.723734,
+      "y": -0.690079,
       "size": 8
     },
     {
@@ -556,10 +587,10 @@
       "type": "index",
       "aliases": [],
       "githubRefs": [],
-      "bytes": 1715,
-      "degree": 7,
-      "x": 0.820763,
-      "y": -0.571268,
+      "bytes": 1978,
+      "degree": 8,
+      "x": 0.841254,
+      "y": -0.540641,
       "size": 12
     },
     {
@@ -568,10 +599,10 @@
       "type": "topic",
       "aliases": [],
       "githubRefs": [],
-      "bytes": 2093,
-      "degree": 25,
-      "x": 0.918958,
-      "y": -0.394356,
+      "bytes": 2222,
+      "degree": 28,
+      "x": 0.928368,
+      "y": -0.371662,
       "size": 8
     },
     {
@@ -582,12 +613,19 @@
       "githubRefs": [],
       "bytes": 1472,
       "degree": 4,
-      "x": 0.97953,
-      "y": -0.201299,
+      "x": 0.981929,
+      "y": -0.189251,
       "size": 8
     }
   ],
   "edges": [
+    {
+      "id": "08b0d1294b022784",
+      "source": "wiki/plans/INDEX.md",
+      "target": "wiki/plans/2026-12-04-upgrade-to-pnpm-12-26-0-663461ceff.md",
+      "type": "link",
+      "relation": "link"
+    },
     {
       "id": "0947bdf5dea772c3",
       "source": "wiki/journal/2026-11-30-apg-index-review-check.md",
@@ -601,6 +639,13 @@
       "target": "wiki/journal/2026-11-30-graphify-preview-scope.md",
       "type": "link",
       "relation": "link"
+    },
+    {
+      "id": "15097355f33bbccf",
+      "source": "wiki/journal/2026-12-03-pnpm-12.md",
+      "target": "wiki/topics/project-maintenance.md",
+      "type": "topic",
+      "relation": "topic"
     },
     {
       "id": "181d74a3a3712873",
@@ -750,6 +795,13 @@
       "relation": "link"
     },
     {
+      "id": "8e958998c7bd9d52",
+      "source": "wiki/plans/2026-12-04-upgrade-to-pnpm-12-26-0-663461ceff.md",
+      "target": "wiki/topics/project-maintenance.md",
+      "type": "topic",
+      "relation": "topic"
+    },
+    {
       "id": "9cec0821215ef63a",
       "source": "wiki/journal/2026-11-30-graphify-preview-scope.md",
       "target": "wiki/plans/2026-11-30-document-graphify-preview-scope-1712a981c0.md",
@@ -792,6 +844,13 @@
       "relation": "topic"
     },
     {
+      "id": "b20c85141f9e1468",
+      "source": "wiki/topics/project-maintenance.md",
+      "target": "wiki/journal/2026-12-03-pnpm-12.md",
+      "type": "link",
+      "relation": "link"
+    },
+    {
       "id": "c313d9974ce869fb",
       "source": "wiki/journal/2026-11-24-review-apg-practices-index.md",
       "target": "wiki/topics/project-maintenance.md",
@@ -818,6 +877,13 @@
       "target": "wiki/topics/project-maintenance.md",
       "type": "topic",
       "relation": "topic"
+    },
+    {
+      "id": "d6ced3cb73dc53cd",
+      "source": "wiki/journal/2026-12-03-pnpm-12.md",
+      "target": "wiki/plans/2026-12-04-upgrade-to-pnpm-12-26-0-663461ceff.md",
+      "type": "plan",
+      "relation": "plan"
     },
     {
       "id": "dc477bef96e3a2fc",
