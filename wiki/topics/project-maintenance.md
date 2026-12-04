@@ -9,3 +9,5 @@ Graphify 0.9.105 maps maintained code. GitHub checks for changed inputs after me
 The map refresh verifies the recorded source revision after rebuilding. [Freshness check](../journal/2026-11-29-verified-graphify-source.md)
 
 Source comparisons bind the accepted and observed editions to the official URL, locator, contract coverage and original scan attempt. The evidence archive contains lookup metadata and hashes. An unavailable historical edition leaves the reviewed digest in place. [Passage evidence decision](../journal/2026-12-01-source-passage-evidence.md)
+
+Development and CI use the Corepack pin in package.json for pnpm 12.26.0. [Toolchain upgrade](../journal/2026-12-03-pnpm-12.md)

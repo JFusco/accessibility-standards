@@ -14,7 +14,7 @@
   "bugs": {
     "url": "https://github.com/JFusco/accessibility-standards/issues"
   },
-  "packageManager": "pnpm@11.29.0",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=24.14.0"
   },
