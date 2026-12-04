@@ -1,6 +1,6 @@
 {
   "name": "accessibility-standards",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Versioned accessibility standards and reusable WCAG, ARIA, and HTML contracts for projects and coding agents.",
   "type": "module",
   "private": false,

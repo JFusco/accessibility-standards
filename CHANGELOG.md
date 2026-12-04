@@ -1,3 +1,25 @@
+# Release 1.0.1
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 1 fix, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- **adapter:** update verified catalog pin (`e833676`)
+
+## Other changes
+
+- None.
+
 # Release 1.0.0
 
 ## Summary
