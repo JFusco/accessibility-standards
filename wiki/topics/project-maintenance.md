@@ -11,3 +11,5 @@ The map refresh verifies the recorded source revision after rebuilding. [Freshne
 Source comparisons bind the accepted and observed editions to the official URL, locator, contract coverage and original scan attempt. The evidence archive contains lookup metadata and hashes. An unavailable historical edition leaves the reviewed digest in place. [Passage evidence decision](../journal/2026-12-01-source-passage-evidence.md)
 
 Development and CI use the Corepack pin in package.json for pnpm 12.26.0. [Toolchain upgrade](../journal/2026-12-03-pnpm-12.md)
+
+The exact UI Design Brain pin and its catalog binding contract move together through an issue-linked review. Pin Courier leaves this package to that route. [Adapter pin verification](../journal/2026-12-04-ui-design-brain-pin.md)
