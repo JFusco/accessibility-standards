@@ -34,5 +34,41 @@
       "artifact": 15846621554,
       "sha256": "88d8b17715597bbe5cd2f7be3eca0aea7a28df79fe1d94b994d5b0f2ddf56fa5"
     }
+  },
+  "https://html.spec.whatwg.org/multipage/interaction.html": {
+    "origin": {
+      "run": 47451973116,
+      "attempt": 1,
+      "revision": "776f4a5123d329ab5b2922d8f3d1a835d93420e7"
+    },
+    "locators": {
+      "the-inert-attribute": [
+        "semantics.hidden-inert"
+      ]
+    },
+    "document": {
+      "sha256": "f716348813813795d81f8607382817d3814710dcf50b7d3e650c445bd96a3369",
+      "representation": "af04eb35beb85699cba042bd4e3f232a84827676e0e706f3e118e674008fde90",
+      "passages": {
+        "the-inert-attribute": {
+          "ids": [
+            "semantics.hidden-inert"
+          ],
+          "start": 16480,
+          "end": 19750,
+          "sha256": "069e3ef66d32d470cdae1f7ef59c9170898a85ce1d08cfe5031a2f52f77ba7e8"
+        }
+      },
+      "links": [],
+      "linkAssociations": [],
+      "edition": null
+    },
+    "capture": {
+      "run": 47451973116,
+      "attempt": 1,
+      "revision": "776f4a5123d329ab5b2922d8f3d1a835d93420e7",
+      "artifact": 15902198567,
+      "sha256": "00a98ade83d297adf74d45c3e2b7fb8784615d405823fcc51ae5fc374761bd16"
+    }
   }
 }
