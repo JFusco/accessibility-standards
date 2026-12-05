@@ -1,22 +1,81 @@
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { evidenceComparableBody, observationMarker, preserveOriginalScan, scanBinding, scanBindingLine } from './source-issue-evidence.mjs';
 
 const { mode, documents } = JSON.parse(await readFile(process.argv[2], 'utf8'));
 const repo = process.env.GITHUB_REPOSITORY;
 const binding = scanBinding(process.env);
+const individualSource = process.env.INDIVIDUAL_SOURCE;
+const sourceUrl = individualSource?.trim();
+const changed = documents.filter(row => row.status !== 'current' || row.structural_change);
+const observations = individualSource ? changed.filter(row => row.url === sourceUrl) : changed;
+if (individualSource && (!sourceUrl || mode !== 'full' || observations.length !== 1)) {
+  throw new Error('Use full mode and specify the exact URL of a source that needs review');
+}
 const api = (args, payload) => execFileSync('gh', ['api', ...args, ...(payload ? ['--input', '-'] : [])], {
   input: payload && JSON.stringify(payload), encoding: 'utf8',
 });
-const pages = JSON.parse(api(['--paginate', '--slurp', `repos/${repo}/issues?state=all&per_page=100`]));
+const issuePages = JSON.parse(api(['--paginate', '--slurp', `repos/${repo}/issues?state=all&per_page=100`]));
 // This workflow creates tracking issues with the repository's GITHUB_TOKEN.
-const issues = pages.flat().filter(issue => !issue.pull_request
+const issues = issuePages.flat().filter(issue => !issue.pull_request
   && issue.user?.type === 'Bot' && issue.user.login === 'github-actions[bot]');
-for (const row of documents.filter(row => row.status !== 'current' || row.structural_change)) {
+const isTextChange = row => row.status === 'changed' && row.baseline &&
+  !row.error && !row.structural_change && row.missing_anchors?.length === 0;
+const individualIssue = row => issues.find(issue => issue.body?.includes(observationMarker(row)));
+
+// Batch markers use their own namespace. Index scans cover a narrower locator scope.
+const batchMarker = (row, scanMode) => {
+  const identity = [row.url, row.baseline, row.sha256];
+  if (scanMode === 'full') identity.push(row.locators);
+  const hash = createHash('sha256').update(JSON.stringify(identity)).digest('hex');
+  return scanMode === 'full' ? `<!-- source-batch-row:${hash} -->` : `<!-- source-batch-index-row:${hash} -->`;
+};
+const batched = new Set();
+if (!individualSource) {
+  const publishers = new Map();
+  for (const row of observations.filter(isTextChange)) {
+    if (individualIssue(row)) continue;
+    const marker = batchMarker(row, 'full');
+    const indexMarker = mode === 'full' ? null : batchMarker(row, 'index');
+    if (issues.some(issue => issue.body?.includes(marker) || (indexMarker && issue.body?.includes(indexMarker)))) {
+      batched.add(row);
+    } else if (mode === 'full') {
+      const publisher = new URL(row.url).hostname;
+      if (!publishers.has(publisher)) publishers.set(publisher, []);
+      publishers.get(publisher).push({ row, marker });
+    }
+  }
+  for (const [publisher, entries] of publishers) {
+    if (entries.length < 10) continue;
+    const run = `https://github.com/${repo}/actions/runs/${binding.run}`;
+    const evidence = `${run}/artifacts/${binding.artifact}`;
+    const affectedPages = entries.map(({ row, marker }) => `- ${row.url} ([Evidence](${evidence}))
+${marker}
+${batchMarker(row, 'index')}`);
+    const body = [
+      '## Summary',
+      `The full scan found text changes on ${entries.length} pages from ${publisher}.`,
+      '## Affected pages',
+      ...affectedPages,
+      '## Review',
+      'Compare the affected guidance against the archived observations. For a page requiring individual review, run Standards source freshness in full mode with its exact URL in Individual source URL. Record the outcome of the batch on this issue.',
+      `[Scan run and evidence](${run}/attempts/${binding.attempt}).`,
+      `<!-- source-batch-evidence:${JSON.stringify(binding)} -->`,
+    ].join('\n\n');
+    api(['--method', 'POST', `repos/${repo}/issues`], {
+      title: `[Task] Review official accessibility source batch · ${publisher}`, body, labels: ['documentation'],
+    });
+    for (const { row } of entries) batched.add(row);
+  }
+}
+
+for (const row of observations) {
+  if (batched.has(row)) continue;
   const failure = row.status === 'unavailable';
   const marker = observationMarker(row);
   const status = row.status === 'current' ? 'changed' : row.status;
-  const previous = issues.find(issue => issue.body?.includes(marker));
+  const previous = individualIssue(row);
   const title = `[Task] ${failure ? 'Restore source retrieval' : 'Review official accessibility source'} · ${row.url}`;
   const locators = Object.entries(row.locators).map(([fragment, ids]) => `- ${row.url}${fragment ? '#' + fragment : ''} — ${ids.join(', ')}`).join('\n');
   const origin = row.reviewed_origin;

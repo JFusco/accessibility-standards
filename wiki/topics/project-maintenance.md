@@ -15,3 +15,5 @@ Development and CI use the Corepack pin in package.json for pnpm 12.26.0. [Toolc
 The exact UI Design Brain pin and its catalog binding contract move together through an issue-linked review. Pin Courier leaves this package to that route. [Adapter pin verification](../journal/2026-12-04-ui-design-brain-pin.md)
 
 The December 4 HTML Standard index review confirmed the hidden and inert passages against both archived editions. [HTML Standard index review](../journal/2026-12-04-review-html-standard-index.md)
+
+Full scans group large sets of new text-only observations from one publisher. Reviewers can request individual review for an affected page using the freshness workflow. [Source issue batching](../journal/2026-12-05-source-issue-batching.md)

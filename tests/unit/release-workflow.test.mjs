@@ -58,17 +58,19 @@ if (args.some(arg => arg.endsWith('/actions/runs/17/artifacts'))) {
   };
 }
 
-async function reconcile(t) {
-  const fixture = await ghFixture(t);
+async function reconcile(t, fixture) {
+  fixture ??= await ghFixture(t);
   const scan = join(fixture.directory, 'scan.json');
-  return async (mode, row, issues = [], runId = '1') => {
+  return async (mode, rows, issues = [], runId = '1', individualSource = '') => {
     await fixture.reset();
-    await writeFile(scan, JSON.stringify({ mode, documents: [row] }));
+    await writeFile(scan, JSON.stringify({ mode, documents: [rows].flat() }));
     execFileSync(process.execPath, ['scripts/source-issues.mjs', scan], {
       cwd: root,
+      encoding: 'utf8',
+      stdio: 'pipe',
       env: { ...fixture.env, GH_FIXTURE_ISSUES: JSON.stringify([issues]), GITHUB_RUN_ID: runId,
         GITHUB_RUN_ATTEMPT: '1', GITHUB_SHA: 'a'.repeat(40),
-        EVIDENCE_ARTIFACT_ID: runId, EVIDENCE_ARTIFACT_DIGEST: 'b'.repeat(64) },
+        EVIDENCE_ARTIFACT_ID: runId, EVIDENCE_ARTIFACT_DIGEST: 'b'.repeat(64), INDIVIDUAL_SOURCE: individualSource },
     });
     return fixture.writes();
   };
@@ -156,6 +158,91 @@ test('detailed scans enrich existing source issues and retain that detail on sub
   const updated = { ...issue, body: update.body.body };
   assert.deepEqual(await scan('full', detailed, [updated], '3'), []);
   assert.deepEqual(await scan('index', row, [updated], '4'), []);
+});
+
+function textChanges(count, host = 'www.w3.org') {
+  return Array.from({ length: count }, (_, index) => ({
+    url: `https://${host}/source-${index}`, status: 'changed', baseline: 'old-digest',
+    sha256: 'new-digest', missing_anchors: [], locators: { '': ['semantics.keyboard'] },
+  }));
+}
+
+test('full scans batch new text changes by publisher while preserving individual alerts', async t => {
+  const scan = await reconcile(t);
+  const w3c = textChanges(57);
+  const whatwg = textChanges(10, 'html.spec.whatwg.org');
+  const exceptions = [
+    { ...w3c[0], url: 'https://www.w3.org/unavailable', status: 'unavailable', error: 'Timeout' },
+    { ...w3c[0], url: 'https://www.w3.org/missing', missing_anchors: ['removed'] },
+    { ...w3c[0], url: 'https://www.w3.org/structural', structural_change: 'structure' },
+    { ...w3c[0], url: 'https://www.w3.org/first', status: 'unreviewed', baseline: null },
+  ];
+  const [{ body: initial }] = await scan('full', w3c[0]);
+  const known = { number: 42, state: 'open', user: scannerAuthor, body: initial.body };
+  const [w3cBatch, whatwgBatch, ...individual] = await scan('full', [...w3c, ...whatwg, ...exceptions], [known], '2');
+  assert.match(w3cBatch.body.title, /batch · www\.w3\.org$/);
+  assert.match(whatwgBatch.body.title, /batch · html\.spec\.whatwg\.org$/);
+  assert.equal((w3cBatch.body.body.match(/<!-- source-batch-row:/g) || []).length, 56);
+  assert.doesNotMatch(w3cBatch.body.body, /<!-- official-source(?:-v2)?:/);
+  assert.ok(w3cBatch.body.body.includes(`${w3c[1].url} ([Evidence](https://github.com/JFusco/accessibility-standards/actions/runs/2/artifacts/2))`));
+  assert.deepEqual(individual.map(write => write.body.title.split(' · ')[1]), exceptions.map(row => row.url));
+  assert.equal((await scan('full', whatwg.slice(0, 9))).length, 9);
+  assert.equal((await scan('index', whatwg)).length, 10);
+});
+
+test('index scans recognize full-scan batch entries with broader locator coverage', async t => {
+  const scan = await reconcile(t);
+  const rows = textChanges(10);
+  rows[0] = { ...rows[0], url: 'https://www.w3.org/TR/WCAG22/', locators: { '': ['a'], frag: ['a'] } };
+  const [created, ...otherWrites] = await scan('full', rows);
+  assert.deepEqual(otherWrites, []);
+  assert.match(created.body.title, /batch · www\.w3\.org$/);
+  const batch = { number: 42, state: 'open', user: scannerAuthor, body: created.body.body };
+  const indexRow = { ...rows[0], locators: { '': ['a'] } };
+  assert.deepEqual(await scan('index', indexRow, [batch], '2'), []);
+
+  const expanded = { ...rows[0], locators: { ...rows[0].locators, added: ['a'] } };
+  const [review, ...extra] = await scan('full', expanded, [batch], '3');
+  assert.deepEqual(extra, []);
+  assert.match(review.body.title, /Review official accessibility source · /);
+  assert.ok(review.body.body.includes(`${expanded.url}#added — a`));
+});
+
+test('a whitespace-only individual source is rejected before issue writes', async t => {
+  const fixture = await ghFixture(t);
+  const scan = await reconcile(t, fixture);
+  const rows = textChanges(10);
+  await assert.rejects(scan('full', rows, [], '1', '   '), {
+    status: 1,
+    stderr: /^Error: Use full mode and specify the exact URL of a source that needs review$/m,
+  });
+  assert.deepEqual(await fixture.writes(), []);
+
+  const [batch, ...otherWrites] = await scan('full', rows);
+  assert.deepEqual(otherWrites, []);
+  assert.match(batch.body.title, /batch · www\.w3\.org$/);
+});
+
+test('batch reruns retain original evidence and a reviewer can split one source', async t => {
+  const scan = await reconcile(t);
+  const rows = textChanges(10);
+  const [{ body: first }] = await scan('full', rows);
+  const batch = { number: 42, state: 'closed', user: scannerAuthor, body: first.body };
+  assert.deepEqual(await scan('full', rows.toReversed(), [batch], '2'), []);
+  const [changed, ...extra] = await scan('full', [
+    ...rows.slice(1), { ...rows[0], sha256: 'another-digest' },
+  ], [batch], '2');
+  assert.deepEqual(extra, []);
+  assert.match(changed.body.title, /source-0$/);
+
+  const [split, ...others] = await scan('full', rows, [batch], '3', rows[0].url);
+  assert.deepEqual(others, []);
+  assert.match(split.body.title, /source-0$/);
+  assert.match(split.body.body, /<!-- official-source:/);
+  assert.ok(split.body.body.includes('"run":3,"attempt":1'));
+  assert.deepEqual(await scan('full', rows, [batch, {
+    number: 43, state: 'open', user: scannerAuthor, body: split.body.body,
+  }], '4', rows[0].url), []);
 });
 
 test('notification failure directs recovery through the release notifier', async t => {

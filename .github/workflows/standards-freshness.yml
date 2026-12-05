@@ -9,6 +9,10 @@ on:
         type: choice
         options: [index, full]
         default: full
+      individual_source:
+        description: Individual source URL (full mode)
+        type: string
+        required: false
 permissions:
   actions: read
   contents: read
@@ -67,6 +71,7 @@ jobs:
       - name: Reconcile source review issues
         env:
           GH_TOKEN: ${{ github.token }}
+          INDIVIDUAL_SOURCE: ${{ inputs.individual_source }}
           EVIDENCE_ARTIFACT_ID: ${{ steps.evidence.outputs.artifact-id }}
           EVIDENCE_ARTIFACT_DIGEST: ${{ steps.evidence.outputs.artifact-digest }}
         run: node scripts/source-issues.mjs "$RUNNER_TEMP/standards-scan.json"
