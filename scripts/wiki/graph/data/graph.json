@@ -2,12 +2,12 @@
   "version": 1,
   "wikiRoot": "wiki",
   "counts": {
-    "nodes": 39,
-    "edges": 59,
+    "nodes": 38,
+    "edges": 57,
     "byType": {
       "index": 3,
       "journal": 25,
-      "plan": 9,
+      "plan": 8,
       "topic": 2
     }
   },
@@ -39,8 +39,8 @@
       ],
       "bytes": 713,
       "degree": 1,
-      "x": 0.948536,
-      "y": 0.316668,
+      "x": 0.945817,
+      "y": 0.324699,
       "size": 8
     },
     {
@@ -64,8 +64,8 @@
       ],
       "bytes": 740,
       "degree": 1,
-      "x": 0.885456,
-      "y": 0.464723,
+      "x": 0.879474,
+      "y": 0.475947,
       "size": 8
     },
     {
@@ -83,8 +83,8 @@
       ],
       "bytes": 1083,
       "degree": 3,
-      "x": 0.799443,
-      "y": 0.600742,
+      "x": 0.789141,
+      "y": 0.614213,
       "size": 8
     },
     {
@@ -108,8 +108,8 @@
       ],
       "bytes": 542,
       "degree": 0,
-      "x": 0.692724,
-      "y": 0.721202,
+      "x": 0.677282,
+      "y": 0.735724,
       "size": 8
     },
     {
@@ -127,8 +127,8 @@
       ],
       "bytes": 773,
       "degree": 2,
-      "x": 0.568065,
-      "y": 0.822984,
+      "x": 0.546948,
+      "y": 0.837166,
       "size": 8
     },
     {
@@ -146,8 +146,8 @@
       ],
       "bytes": 945,
       "degree": 2,
-      "x": 0.428693,
-      "y": 0.90345,
+      "x": 0.401695,
+      "y": 0.915773,
       "size": 8
     },
     {
@@ -165,8 +165,8 @@
       ],
       "bytes": 1065,
       "degree": 1,
-      "x": 0.278217,
-      "y": 0.960518,
+      "x": 0.245485,
+      "y": 0.9694,
       "size": 8
     },
     {
@@ -184,8 +184,8 @@
       ],
       "bytes": 648,
       "degree": 3,
-      "x": 0.120537,
-      "y": 0.992709,
+      "x": 0.082579,
+      "y": 0.996584,
       "size": 8
     },
     {
@@ -203,8 +203,8 @@
       ],
       "bytes": 710,
       "degree": 3,
-      "x": -0.040266,
-      "y": 0.999189,
+      "x": -0.082579,
+      "y": 0.996584,
       "size": 8
     },
     {
@@ -222,8 +222,8 @@
       ],
       "bytes": 1159,
       "degree": 4,
-      "x": -0.200026,
-      "y": 0.979791,
+      "x": -0.245485,
+      "y": 0.9694,
       "size": 8
     },
     {
@@ -247,8 +247,8 @@
       ],
       "bytes": 1207,
       "degree": 2,
-      "x": -0.354605,
-      "y": 0.935016,
+      "x": -0.401695,
+      "y": 0.915773,
       "size": 8
     },
     {
@@ -272,8 +272,8 @@
       ],
       "bytes": 1296,
       "degree": 3,
-      "x": -0.5,
-      "y": 0.866025,
+      "x": -0.546948,
+      "y": 0.837166,
       "size": 8
     },
     {
@@ -291,8 +291,8 @@
       ],
       "bytes": 504,
       "degree": 0,
-      "x": -0.632445,
-      "y": 0.774605,
+      "x": -0.677282,
+      "y": 0.735724,
       "size": 8
     },
     {
@@ -316,8 +316,8 @@
       ],
       "bytes": 609,
       "degree": 0,
-      "x": -0.748511,
-      "y": 0.663123,
+      "x": -0.789141,
+      "y": 0.614213,
       "size": 8
     },
     {
@@ -341,8 +341,8 @@
       ],
       "bytes": 529,
       "degree": 0,
-      "x": -0.84519,
-      "y": 0.534466,
+      "x": -0.879474,
+      "y": 0.475947,
       "size": 8
     },
     {
@@ -360,8 +360,8 @@
       ],
       "bytes": 1389,
       "degree": 1,
-      "x": -0.919979,
-      "y": 0.391967,
+      "x": -0.945817,
+      "y": 0.324699,
       "size": 8
     },
     {
@@ -379,8 +379,8 @@
       ],
       "bytes": 504,
       "degree": 0,
-      "x": -0.970942,
-      "y": 0.239316,
+      "x": -0.986361,
+      "y": 0.164595,
       "size": 8
     },
     {
@@ -404,8 +404,8 @@
       ],
       "bytes": 825,
       "degree": 2,
-      "x": -0.996757,
-      "y": 0.080467,
+      "x": -1,
+      "y": 0,
       "size": 8
     },
     {
@@ -429,8 +429,8 @@
       ],
       "bytes": 803,
       "degree": 1,
-      "x": -0.996757,
-      "y": -0.080467,
+      "x": -0.986361,
+      "y": -0.164595,
       "size": 8
     },
     {
@@ -448,8 +448,8 @@
       ],
       "bytes": 709,
       "degree": 3,
-      "x": -0.970942,
-      "y": -0.239316,
+      "x": -0.945817,
+      "y": -0.324699,
       "size": 8
     },
     {
@@ -467,8 +467,8 @@
       ],
       "bytes": 504,
       "degree": 0,
-      "x": -0.919979,
-      "y": -0.391967,
+      "x": -0.879474,
+      "y": -0.475947,
       "size": 8
     },
     {
@@ -486,8 +486,8 @@
       ],
       "bytes": 2503,
       "degree": 1,
-      "x": -0.84519,
-      "y": -0.534466,
+      "x": -0.789141,
+      "y": -0.614213,
       "size": 8
     },
     {
@@ -505,8 +505,8 @@
       ],
       "bytes": 545,
       "degree": 0,
-      "x": -0.748511,
-      "y": -0.663123,
+      "x": -0.677282,
+      "y": -0.735724,
       "size": 8
     },
     {
@@ -518,26 +518,14 @@
         {
           "repository": "jfusco/accessibility-standards",
           "kind": "issue",
-          "number": 69,
-          "url": "https://github.com/jfusco/accessibility-standards/issues/69"
-        },
-        {
-          "repository": "jfusco/accessibility-standards",
-          "kind": "issue",
           "number": 95,
           "url": "https://github.com/jfusco/accessibility-standards/issues/95"
-        },
-        {
-          "repository": "jfusco/accessibility-standards",
-          "kind": "issue",
-          "number": 101,
-          "url": "https://github.com/jfusco/accessibility-standards/issues/101"
         }
       ],
-      "bytes": 1968,
+      "bytes": 1154,
       "degree": 2,
-      "x": -0.632445,
-      "y": -0.774605,
+      "x": -0.546948,
+      "y": -0.837166,
       "size": 8
     },
     {
@@ -561,8 +549,8 @@
       ],
       "bytes": 1171,
       "degree": 3,
-      "x": -0.5,
-      "y": -0.866025,
+      "x": -0.401695,
+      "y": -0.915773,
       "size": 8
     },
     {
@@ -573,8 +561,8 @@
       "githubRefs": [],
       "bytes": 2928,
       "degree": 2,
-      "x": 0.98705,
-      "y": 0.160411,
+      "x": 0.986361,
+      "y": 0.164595,
       "size": 12
     },
     {
@@ -585,8 +573,8 @@
       "githubRefs": [],
       "bytes": 1437,
       "degree": 2,
-      "x": -0.354605,
-      "y": -0.935016,
+      "x": -0.245485,
+      "y": -0.9694,
       "size": 8
     },
     {
@@ -597,8 +585,8 @@
       "githubRefs": [],
       "bytes": 673,
       "degree": 3,
-      "x": -0.200026,
-      "y": -0.979791,
+      "x": -0.082579,
+      "y": -0.996584,
       "size": 8
     },
     {
@@ -609,8 +597,8 @@
       "githubRefs": [],
       "bytes": 635,
       "degree": 3,
-      "x": -0.040266,
-      "y": -0.999189,
+      "x": 0.082579,
+      "y": -0.996584,
       "size": 8
     },
     {
@@ -628,8 +616,8 @@
       ],
       "bytes": 644,
       "degree": 3,
-      "x": 0.120537,
-      "y": -0.992709,
+      "x": 0.245485,
+      "y": -0.9694,
       "size": 8
     },
     {
@@ -640,8 +628,8 @@
       "githubRefs": [],
       "bytes": 15330,
       "degree": 2,
-      "x": 0.278217,
-      "y": -0.960518,
+      "x": 0.401695,
+      "y": -0.915773,
       "size": 8
     },
     {
@@ -652,8 +640,8 @@
       "githubRefs": [],
       "bytes": 725,
       "degree": 3,
-      "x": 0.428693,
-      "y": -0.90345,
+      "x": 0.546948,
+      "y": -0.837166,
       "size": 8
     },
     {
@@ -664,20 +652,8 @@
       "githubRefs": [],
       "bytes": 524,
       "degree": 3,
-      "x": 0.568065,
-      "y": -0.822984,
-      "size": 8
-    },
-    {
-      "id": "wiki/plans/2026-12-05-review-the-december-4-html-interaction-chapter-observation-f72fa9b62a.md",
-      "label": "Review the December 4 HTML Interaction chapter observation",
-      "type": "plan",
-      "aliases": [],
-      "githubRefs": [],
-      "bytes": 858,
-      "degree": 2,
-      "x": 0.692724,
-      "y": -0.721202,
+      "x": 0.677282,
+      "y": -0.735724,
       "size": 8
     },
     {
@@ -688,8 +664,8 @@
       "githubRefs": [],
       "bytes": 827,
       "degree": 2,
-      "x": 0.799443,
-      "y": -0.600742,
+      "x": 0.789141,
+      "y": -0.614213,
       "size": 8
     },
     {
@@ -698,10 +674,10 @@
       "type": "index",
       "aliases": [],
       "githubRefs": [],
-      "bytes": 3115,
-      "degree": 11,
-      "x": 0.885456,
-      "y": -0.464723,
+      "bytes": 2707,
+      "degree": 10,
+      "x": 0.879474,
+      "y": -0.475947,
       "size": 12
     },
     {
@@ -711,9 +687,9 @@
       "aliases": [],
       "githubRefs": [],
       "bytes": 2649,
-      "degree": 35,
-      "x": 0.948536,
-      "y": -0.316668,
+      "degree": 34,
+      "x": 0.945817,
+      "y": -0.324699,
       "size": 8
     },
     {
@@ -724,8 +700,8 @@
       "githubRefs": [],
       "bytes": 1472,
       "degree": 4,
-      "x": 0.98705,
-      "y": -0.160411,
+      "x": 0.986361,
+      "y": -0.164595,
       "size": 8
     }
   ],
@@ -817,13 +793,6 @@
     {
       "id": "427c5a92996fb3a1",
       "source": "wiki/plans/2026-12-05-review-the-december-4-html-standard-index-observation-e87c5ae992.md",
-      "target": "wiki/topics/project-maintenance.md",
-      "type": "topic",
-      "relation": "topic"
-    },
-    {
-      "id": "44544c26a3ec3ecd",
-      "source": "wiki/plans/2026-12-05-review-the-december-4-html-interaction-chapter-observation-f72fa9b62a.md",
       "target": "wiki/topics/project-maintenance.md",
       "type": "topic",
       "relation": "topic"
@@ -1007,13 +976,6 @@
       "id": "ba37cb5f47484f04",
       "source": "wiki/topics/project-maintenance.md",
       "target": "wiki/journal/2026-12-04-review-html-standard-index.md",
-      "type": "link",
-      "relation": "link"
-    },
-    {
-      "id": "bf120ae507015910",
-      "source": "wiki/plans/INDEX.md",
-      "target": "wiki/plans/2026-12-05-review-the-december-4-html-interaction-chapter-observation-f72fa9b62a.md",
       "type": "link",
       "relation": "link"
     },
