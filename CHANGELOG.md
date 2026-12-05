@@ -1,3 +1,25 @@
+# Release 1.0.2
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **scanner:** batch source review issues (`e248a79`)
+
 # Release 1.0.1
 
 ## Summary
