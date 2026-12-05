@@ -1,5 +1,7 @@
 ---
 topics: [project-maintenance]
+issue: 'https://github.com/jfusco/accessibility-standards/issues/95'
+issues: ['https://github.com/jfusco/accessibility-standards/issues/95']
 ---
 
 # Reviewed the December 4 HTML Standard index
