@@ -2,11 +2,11 @@
   "version": 1,
   "wikiRoot": "wiki",
   "counts": {
-    "nodes": 41,
-    "edges": 61,
+    "nodes": 42,
+    "edges": 65,
     "byType": {
       "index": 3,
-      "journal": 27,
+      "journal": 28,
       "plan": 9,
       "topic": 2
     }
@@ -39,8 +39,8 @@
       ],
       "bytes": 713,
       "degree": 1,
-      "x": 0.953396,
-      "y": 0.301721,
+      "x": 0.955573,
+      "y": 0.294755,
       "size": 8
     },
     {
@@ -64,8 +64,8 @@
       ],
       "bytes": 740,
       "degree": 1,
-      "x": 0.896166,
-      "y": 0.44372,
+      "x": 0.900969,
+      "y": 0.433884,
       "size": 8
     },
     {
@@ -83,8 +83,8 @@
       ],
       "bytes": 1083,
       "degree": 3,
-      "x": 0.817929,
-      "y": 0.575319,
+      "x": 0.826239,
+      "y": 0.56332,
       "size": 8
     },
     {
@@ -108,8 +108,8 @@
       ],
       "bytes": 542,
       "degree": 0,
-      "x": 0.720522,
-      "y": 0.693433,
+      "x": 0.733052,
+      "y": 0.680173,
       "size": 8
     },
     {
@@ -127,8 +127,8 @@
       ],
       "bytes": 773,
       "degree": 2,
-      "x": 0.606225,
-      "y": 0.795293,
+      "x": 0.62349,
+      "y": 0.781831,
       "size": 8
     },
     {
@@ -146,8 +146,8 @@
       ],
       "bytes": 945,
       "degree": 2,
-      "x": 0.47772,
-      "y": 0.878512,
+      "x": 0.5,
+      "y": 0.866025,
       "size": 8
     },
     {
@@ -165,8 +165,8 @@
       ],
       "bytes": 1065,
       "degree": 1,
-      "x": 0.338017,
-      "y": 0.94114,
+      "x": 0.365341,
+      "y": 0.930874,
       "size": 8
     },
     {
@@ -184,8 +184,8 @@
       ],
       "bytes": 648,
       "degree": 3,
-      "x": 0.190391,
-      "y": 0.981708,
+      "x": 0.222521,
+      "y": 0.974928,
       "size": 8
     },
     {
@@ -203,8 +203,8 @@
       ],
       "bytes": 710,
       "degree": 3,
-      "x": 0.038303,
-      "y": 0.999266,
+      "x": 0.07473,
+      "y": 0.997204,
       "size": 8
     },
     {
@@ -222,8 +222,8 @@
       ],
       "bytes": 1159,
       "degree": 4,
-      "x": -0.114683,
-      "y": 0.993402,
+      "x": -0.07473,
+      "y": 0.997204,
       "size": 8
     },
     {
@@ -247,8 +247,8 @@
       ],
       "bytes": 1207,
       "degree": 2,
-      "x": -0.264982,
-      "y": 0.964253,
+      "x": -0.222521,
+      "y": 0.974928,
       "size": 8
     },
     {
@@ -272,8 +272,8 @@
       ],
       "bytes": 1296,
       "degree": 3,
-      "x": -0.409069,
-      "y": 0.912504,
+      "x": -0.365341,
+      "y": 0.930874,
       "size": 8
     },
     {
@@ -291,8 +291,8 @@
       ],
       "bytes": 504,
       "degree": 0,
-      "x": -0.543568,
-      "y": 0.839365,
+      "x": -0.5,
+      "y": 0.866025,
       "size": 8
     },
     {
@@ -316,8 +316,8 @@
       ],
       "bytes": 609,
       "degree": 0,
-      "x": -0.665326,
-      "y": 0.746553,
+      "x": -0.62349,
+      "y": 0.781831,
       "size": 8
     },
     {
@@ -341,8 +341,8 @@
       ],
       "bytes": 529,
       "degree": 0,
-      "x": -0.771489,
-      "y": 0.636242,
+      "x": -0.733052,
+      "y": 0.680173,
       "size": 8
     },
     {
@@ -360,8 +360,8 @@
       ],
       "bytes": 1389,
       "degree": 1,
-      "x": -0.85957,
-      "y": 0.511019,
+      "x": -0.826239,
+      "y": 0.56332,
       "size": 8
     },
     {
@@ -379,8 +379,8 @@
       ],
       "bytes": 504,
       "degree": 0,
-      "x": -0.927502,
-      "y": 0.373817,
+      "x": -0.900969,
+      "y": 0.433884,
       "size": 8
     },
     {
@@ -404,8 +404,8 @@
       ],
       "bytes": 825,
       "degree": 2,
-      "x": -0.973695,
-      "y": 0.227854,
+      "x": -0.955573,
+      "y": 0.294755,
       "size": 8
     },
     {
@@ -429,8 +429,8 @@
       ],
       "bytes": 803,
       "degree": 1,
-      "x": -0.997066,
-      "y": 0.076549,
+      "x": -0.988831,
+      "y": 0.149042,
       "size": 8
     },
     {
@@ -448,8 +448,8 @@
       ],
       "bytes": 709,
       "degree": 3,
-      "x": -0.997066,
-      "y": -0.076549,
+      "x": -1,
+      "y": 0,
       "size": 8
     },
     {
@@ -467,8 +467,8 @@
       ],
       "bytes": 504,
       "degree": 0,
-      "x": -0.973695,
-      "y": -0.227854,
+      "x": -0.988831,
+      "y": -0.149042,
       "size": 8
     },
     {
@@ -486,8 +486,8 @@
       ],
       "bytes": 2503,
       "degree": 1,
-      "x": -0.927502,
-      "y": -0.373817,
+      "x": -0.955573,
+      "y": -0.294755,
       "size": 8
     },
     {
@@ -505,8 +505,8 @@
       ],
       "bytes": 545,
       "degree": 0,
-      "x": -0.85957,
-      "y": -0.511019,
+      "x": -0.900969,
+      "y": -0.433884,
       "size": 8
     },
     {
@@ -524,8 +524,8 @@
       ],
       "bytes": 1295,
       "degree": 2,
-      "x": -0.771489,
-      "y": -0.636242,
+      "x": -0.826239,
+      "y": -0.56332,
       "size": 8
     },
     {
@@ -549,8 +549,8 @@
       ],
       "bytes": 1171,
       "degree": 3,
-      "x": -0.665326,
-      "y": -0.746553,
+      "x": -0.733052,
+      "y": -0.680173,
       "size": 8
     },
     {
@@ -568,8 +568,8 @@
       ],
       "bytes": 506,
       "degree": 0,
-      "x": -0.543568,
-      "y": -0.839365,
+      "x": -0.62349,
+      "y": -0.781831,
       "size": 8
     },
     {
@@ -587,8 +587,27 @@
       ],
       "bytes": 1077,
       "degree": 2,
-      "x": -0.409069,
-      "y": -0.912504,
+      "x": -0.5,
+      "y": -0.866025,
+      "size": 8
+    },
+    {
+      "id": "wiki/journal/2026-12-10-substantive-change-wiki-records.md",
+      "label": "Wiki records for unplanned substantive changes",
+      "type": "journal",
+      "aliases": [],
+      "githubRefs": [
+        {
+          "repository": "jfusco/accessibility-standards",
+          "kind": "issue",
+          "number": 174,
+          "url": "https://github.com/jfusco/accessibility-standards/issues/174"
+        }
+      ],
+      "bytes": 1560,
+      "degree": 3,
+      "x": -0.365341,
+      "y": -0.930874,
       "size": 8
     },
     {
@@ -597,10 +616,10 @@
       "type": "index",
       "aliases": [],
       "githubRefs": [],
-      "bytes": 2928,
-      "degree": 2,
-      "x": 0.98828,
-      "y": 0.152649,
+      "bytes": 3293,
+      "degree": 4,
+      "x": 0.988831,
+      "y": 0.149042,
       "size": 12
     },
     {
@@ -611,8 +630,8 @@
       "githubRefs": [],
       "bytes": 1437,
       "degree": 2,
-      "x": -0.264982,
-      "y": -0.964253,
+      "x": -0.222521,
+      "y": -0.974928,
       "size": 8
     },
     {
@@ -623,8 +642,8 @@
       "githubRefs": [],
       "bytes": 673,
       "degree": 3,
-      "x": -0.114683,
-      "y": -0.993402,
+      "x": -0.07473,
+      "y": -0.997204,
       "size": 8
     },
     {
@@ -635,8 +654,8 @@
       "githubRefs": [],
       "bytes": 635,
       "degree": 3,
-      "x": 0.038303,
-      "y": -0.999266,
+      "x": 0.07473,
+      "y": -0.997204,
       "size": 8
     },
     {
@@ -654,8 +673,8 @@
       ],
       "bytes": 644,
       "degree": 3,
-      "x": 0.190391,
-      "y": -0.981708,
+      "x": 0.222521,
+      "y": -0.974928,
       "size": 8
     },
     {
@@ -666,8 +685,8 @@
       "githubRefs": [],
       "bytes": 15330,
       "degree": 2,
-      "x": 0.338017,
-      "y": -0.94114,
+      "x": 0.365341,
+      "y": -0.930874,
       "size": 8
     },
     {
@@ -678,8 +697,8 @@
       "githubRefs": [],
       "bytes": 725,
       "degree": 3,
-      "x": 0.47772,
-      "y": -0.878512,
+      "x": 0.5,
+      "y": -0.866025,
       "size": 8
     },
     {
@@ -690,8 +709,8 @@
       "githubRefs": [],
       "bytes": 524,
       "degree": 3,
-      "x": 0.606225,
-      "y": -0.795293,
+      "x": 0.62349,
+      "y": -0.781831,
       "size": 8
     },
     {
@@ -702,8 +721,8 @@
       "githubRefs": [],
       "bytes": 927,
       "degree": 2,
-      "x": 0.720522,
-      "y": -0.693433,
+      "x": 0.733052,
+      "y": -0.680173,
       "size": 8
     },
     {
@@ -714,8 +733,8 @@
       "githubRefs": [],
       "bytes": 827,
       "degree": 2,
-      "x": 0.817929,
-      "y": -0.575319,
+      "x": 0.826239,
+      "y": -0.56332,
       "size": 8
     },
     {
@@ -726,8 +745,8 @@
       "githubRefs": [],
       "bytes": 3040,
       "degree": 11,
-      "x": 0.896166,
-      "y": -0.44372,
+      "x": 0.900969,
+      "y": -0.433884,
       "size": 12
     },
     {
@@ -736,10 +755,10 @@
       "type": "topic",
       "aliases": [],
       "githubRefs": [],
-      "bytes": 2891,
-      "degree": 37,
-      "x": 0.953396,
-      "y": -0.301721,
+      "bytes": 3206,
+      "degree": 40,
+      "x": 0.955573,
+      "y": -0.294755,
       "size": 8
     },
     {
@@ -750,8 +769,8 @@
       "githubRefs": [],
       "bytes": 1472,
       "degree": 4,
-      "x": 0.98828,
-      "y": -0.152649,
+      "x": 0.988831,
+      "y": -0.149042,
       "size": 8
     }
   ],
@@ -953,6 +972,13 @@
       "relation": "topic"
     },
     {
+      "id": "84a2d8ef407256cc",
+      "source": "wiki/journal/2026-12-10-substantive-change-wiki-records.md",
+      "target": "wiki/topics/project-maintenance.md",
+      "type": "topic",
+      "relation": "topic"
+    },
+    {
       "id": "85ed48f1f3812c71",
       "source": "wiki/journal/2026-11-29-project-code-graph.md",
       "target": "wiki/topics/project-maintenance.md",
@@ -970,6 +996,13 @@
       "id": "89daf173c1a9eb1a",
       "source": "wiki/topics/project-maintenance.md",
       "target": "wiki/journal/2026-12-01-source-passage-evidence.md",
+      "type": "link",
+      "relation": "link"
+    },
+    {
+      "id": "8cdef3107d2c2ada",
+      "source": "wiki/topics/project-maintenance.md",
+      "target": "wiki/journal/2026-12-10-substantive-change-wiki-records.md",
       "type": "link",
       "relation": "link"
     },
@@ -1044,6 +1077,13 @@
       "relation": "link"
     },
     {
+      "id": "bef185131e7c93f4",
+      "source": "wiki/journal/2026-12-10-substantive-change-wiki-records.md",
+      "target": "wiki/MECHANICS.md",
+      "type": "link",
+      "relation": "link"
+    },
+    {
       "id": "c313d9974ce869fb",
       "source": "wiki/journal/2026-11-24-review-apg-practices-index.md",
       "target": "wiki/topics/project-maintenance.md",
@@ -1105,6 +1145,13 @@
       "target": "wiki/topics/project-maintenance.md",
       "type": "topic",
       "relation": "topic"
+    },
+    {
+      "id": "e17545cb876cc2ae",
+      "source": "wiki/topics/project-maintenance.md",
+      "target": "wiki/MECHANICS.md",
+      "type": "link",
+      "relation": "link"
     },
     {
       "id": "e56d58329e2a8982",
