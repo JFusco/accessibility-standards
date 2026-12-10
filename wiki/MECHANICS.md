@@ -4,12 +4,13 @@ The wiki records why the project changed. Source code remains authoritative for 
 
 ## Same-delivery rule
 
-When Claude, Codex, or Cursor executes a plan or makes a substantive change:
+When Claude, Codex, or Cursor executes a plan or makes a substantive change, include these records in the initial candidate handed to review, not in a later repair:
 
-1. Archive the executed plan with `node scripts/wiki/archive-plan.cjs <plan> --status implemented --evidence "<commit, PR, test, or exact path>" --topic "<slug>"`. Use `partial` when only part was delivered.
-2. Add a dated page under `wiki/journal/` describing the change, rationale, evidence, and affected topic pages.
-3. Update durable decisions under `wiki/topics/`.
+1. If a plan was executed, archive it with `node scripts/wiki/archive-plan.cjs <plan> --status implemented --evidence "<commit, PR, test, or exact path>" --topic "<slug>"`. Use `partial` when only part was delivered. Skip this step only when no plan existed.
+2. Add a dated page under `wiki/journal/` describing the change, rationale, verification evidence, and affected topic pages. This step applies whether or not a plan existed.
+3. Update durable decisions under the affected `wiki/topics/` page.
 4. Run `node scripts/wiki/build-graph.cjs` and `node scripts/wiki/check.cjs`.
+5. Make the pull request describe the wiki changes it actually contains. Never claim that no wiki edit was needed when the change is substantive.
 
 Implemented and partial plan archives require evidence and at least one existing topic. Plans classified as `not-implemented`, `superseded`, or `out-of-scope` remain audit rows in [the plan ledger](./plans/INDEX.md); their bodies are not copied into the wiki and may remain topicless.
 
