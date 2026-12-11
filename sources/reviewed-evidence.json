@@ -1,9 +1,9 @@
 {
   "https://html.spec.whatwg.org/": {
     "origin": {
-      "run": 47343029422,
+      "run": 48312137027,
       "attempt": 1,
-      "revision": "6f60a9f5c74b63669cbb5a3d9af4b36e8f346305"
+      "revision": "4dcd6a20d065226e7ffee20886bd0d9146ff8bb1"
     },
     "locators": {
       "": [
@@ -11,16 +11,16 @@
       ]
     },
     "document": {
-      "sha256": "9e75b4b8ce47c11c1eaf6cfcff8c6fb885b8025f5cea1ab72c2529b12013b4a0",
-      "representation": "6319ef438b5178e40151e9fb4ce8b2f06931ab9c545be5ff184b564309da603f",
+      "sha256": "e59c9f89ca09b7abc47309b0c87e6f4b17299d5d8aa6abeb374b94d944061f3a",
+      "representation": "3a727b7c7bc53c3918ae1cbfcfdfbfb8949df9fa15f3271445ed73164f77fab0",
       "passages": {
         "": {
           "ids": [
             "semantics.hidden-inert"
           ],
           "start": 0,
-          "end": 4554292,
-          "sha256": "9e75b4b8ce47c11c1eaf6cfcff8c6fb885b8025f5cea1ab72c2529b12013b4a0"
+          "end": 4554834,
+          "sha256": "e59c9f89ca09b7abc47309b0c87e6f4b17299d5d8aa6abeb374b94d944061f3a"
         }
       },
       "links": [],
@@ -28,11 +28,11 @@
       "edition": null
     },
     "capture": {
-      "run": 47343029422,
+      "run": 48312137027,
       "attempt": 1,
-      "revision": "6f60a9f5c74b63669cbb5a3d9af4b36e8f346305",
-      "artifact": 15846621554,
-      "sha256": "88d8b17715597bbe5cd2f7be3eca0aea7a28df79fe1d94b994d5b0f2ddf56fa5"
+      "revision": "4dcd6a20d065226e7ffee20886bd0d9146ff8bb1",
+      "artifact": 16290450772,
+      "sha256": "d33f86e3c4c560f42287d52a544d08b3d582ca1ac840347531c744b93fac955a"
     }
   }
 }
