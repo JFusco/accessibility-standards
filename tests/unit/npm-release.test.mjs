@@ -13,4 +13,4 @@ assert.equal(createHash('sha256').update(content).update(successorCases).digest(
 
 const attestationCases = readFileSync(new URL('../../scripts/release/attestation-contract.mjs', import.meta.url));
 assert.equal(createHash('sha256').update(attestationCases).digest('hex'),
-  'ed8235cc3019f13c854858c37f6ee1c7b9be6bfd1002a9a0749790dff420709e');
+  'bcc0860c7c1de1f30240551f0d38f9f0fc6b6cd820914346cbad7d2b1f5e17cf');

@@ -9,18 +9,21 @@ const deadline = () => now() + 10 * 60 * 1000;
 // Only the post-publish reader gets a deadline. Never repeat the publish or
 // notification commands while npm's attestation endpoint catches up.
 async function waitForAttestation(url, get, until, { clock = now, sleep = delay } = {}) {
+  const requestTimeout = 20000;
   let pause = 5000;
   let reads = 0;
   while (clock() < until) {
     const remaining = Math.floor(until - clock());
     if (remaining <= 0) break;
+    const timeout = Math.min(requestTimeout, remaining);
     reads++;
     try {
-      const result = await get(url, false, Math.min(20000, remaining));
+      const result = await get(url, false, timeout);
       if (clock() >= until) break;
       return result;
     } catch (error) {
-      if (clock() >= until && error.name === 'TimeoutError') break;
+      // Rounding can make a deadline-limited request time out just before until.
+      if (error.name === 'TimeoutError' && (timeout < requestTimeout || clock() >= until)) break;
       if (error.status !== 404) throw error;
       const duration = Math.min(pause, until - clock());
       if (duration <= 0) break;

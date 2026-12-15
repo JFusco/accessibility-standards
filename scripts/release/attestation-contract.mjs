@@ -55,6 +55,28 @@ test('persistent 404 and late responses preserve missing proof and never claim a
   }, 100, late), /deadline expired/);
 });
 
+test('a deadline-limited request timeout preserves pending evidence at a fractional deadline', async () => {
+  let elapsed = 580000.75;
+  const until = 600000.25;
+  await assert.rejects(waitForAttestation(url, (target, _bytes, timeout) => {
+    assert.equal(target, url);
+    assert.equal(timeout, 19999);
+    elapsed += timeout;
+    throw new DOMException('request timed out', 'TimeoutError');
+  }, until, { clock: () => elapsed }), { pendingAttestation: { url, reads: 1 } });
+  assert.equal(elapsed, 599999.75);
+});
+
+test('an ordinary 20-second request timeout propagates without backoff', async () => {
+  const time = timer();
+  const error = new DOMException('request timed out', 'TimeoutError');
+  await assert.rejects(waitForAttestation(url, (_target, _bytes, timeout) => {
+    assert.equal(timeout, 20000);
+    throw error;
+  }, 600000, time), rejected => rejected === error);
+  assert.deepEqual(time.pauses, []);
+});
+
 test('other failures never enter the extended attestation wait', async () => {
   for (const status of [401, 403, 500, undefined]) {
     const time = timer();
