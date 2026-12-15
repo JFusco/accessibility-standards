@@ -1,21 +1,21 @@
 # Graph Report - accessibility-standards  (2026-12-15)
 
 ## Corpus Check
-- 63 files · ~35,457 words
+- 65 files · ~36,168 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 615 nodes · 1522 edges · 17 communities (16 shown, 1 thin omitted)
-- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 175 edges (avg confidence: 0.85)
+- 625 nodes · 1543 edges · 18 communities (17 shown, 1 thin omitted)
+- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 177 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `95faf166`
+- Built from commit: `c4f61d8e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- ref_node_path
+- contract-v1.mjs
 - common.cjs
 - on-merge-sync.cjs
 - publish-refresh.cjs
@@ -32,6 +32,7 @@
 - merge-wiki-sync.cjs
 - routing.js
 - routing.js
+- registry-readiness.cjs
 
 ## God Nodes (most connected - your core abstractions)
 1. `repoRoot()` - 26 edges
@@ -60,19 +61,19 @@
 ## Import Cycles
 - None detected.
 
-## Communities (17 total, 1 thin omitted)
+## Communities (18 total, 1 thin omitted)
 
-### Community 0 - "ref_node_path"
-Cohesion: 0.08
-Nodes (30): commit, source, admit(), checkRange(), confirm(), descendant(), fs, { join } (+22 more)
+### Community 0 - "contract-v1.mjs"
+Cohesion: 0.07
+Nodes (34): commit, source, admit(), checkRange(), confirm(), descendant(), fs, { join } (+26 more)
 
 ### Community 1 - "common.cjs"
 Cohesion: 0.09
 Nodes (51): buildDistribution(), buildProjectionManifest(), buildLaneCoverage(), canonicalize(), digest(), stable(), byId(), profileContractDigest() (+43 more)
 
 ### Community 2 - "on-merge-sync.cjs"
-Cohesion: 0.09
-Nodes (47): fs, main(), path, { spawnSync }, substantive(), fieldSpan(), frontmatterProblems(), keyPattern() (+39 more)
+Cohesion: 0.10
+Nodes (42): substantive(), fieldSpan(), keyPattern(), list(), parseListLiteral(), quote(), render(), scalar() (+34 more)
 
 ### Community 3 - "publish-refresh.cjs"
 Cohesion: 0.08
@@ -83,20 +84,20 @@ Cohesion: 0.09
 Nodes (52): [command, ...args], assertExactKeys(), assertObservedValueType(), assertValueType(), compileApplicability(), evaluate(), FACT_TYPES, isRecord() (+44 more)
 
 ### Community 5 - "audit-plan-candidates.cjs"
-Cohesion: 0.06
-Nodes (34): git(), readReleaseCommits(), { spawnSync }, validateReleaseCommit(), validateReleaseCommits(), changedPaths(), { execFileSync }, files (+26 more)
+Cohesion: 0.07
+Nodes (30): git(), readReleaseCommits(), { spawnSync }, validateReleaseCommit(), validateReleaseCommits(), changedPaths(), { execFileSync }, files (+22 more)
 
 ### Community 6 - "routing.cjs"
-Cohesion: 0.10
-Nodes (43): audit(), branchIssueNumbers(), classify(), distinctiveTitleWords(), { execFileSync }, extractPaths(), findPrForMergeSubject(), fmtCommit() (+35 more)
+Cohesion: 0.14
+Nodes (31): audit(), branchIssueNumbers(), classify(), distinctiveTitleWords(), { execFileSync }, extractPaths(), findPrForMergeSubject(), fmtCommit() (+23 more)
 
 ### Community 7 - "serve-graph.cjs"
 Cohesion: 0.22
 Nodes (9): createServer(), fs, http, listen(), attempt(), main(), path, resolveRequest() (+1 more)
 
 ### Community 8 - "common.cjs"
-Cohesion: 0.06
-Nodes (71): fs, main(), parse(), path, archive(), cell(), ensureIndex(), fromArgs() (+63 more)
+Cohesion: 0.05
+Nodes (88): fs, fs, main(), parse(), path, archive(), cell(), ensureIndex() (+80 more)
 
 ### Community 9 - "reconcile-merges.cjs"
 Cohesion: 0.19
@@ -107,8 +108,8 @@ Cohesion: 0.14
 Nodes (27): main(), parseArgs(), usage(), adjacency(), edgeCost(), edgeKey(), edgeType(), EVIDENCE_TYPE_PRIORITY (+19 more)
 
 ### Community 11 - "reconcile-merges.cjs"
-Cohesion: 0.22
-Nodes (14): collectPulls(), copyWikiForDryRun(), { execFileSync }, flattenPages(), fs, githubRequest(), isWikiBotPull(), main() (+6 more)
+Cohesion: 0.21
+Nodes (15): remoteSlug(), collectPulls(), copyWikiForDryRun(), { execFileSync }, flattenPages(), fs, githubRequest(), isWikiBotPull() (+7 more)
 
 ### Community 12 - "serve-graph.cjs"
 Cohesion: 0.25
@@ -126,6 +127,10 @@ Nodes (28): absentChecks(), ACTIONS_BOT, actionsCommits(), checkState(), { execF
 Cohesion: 0.36
 Nodes (10): closesFence(), fenceMarker(), fs, main(), readableText(), REQUIRED_CHECKS, REQUIRED_SECTIONS, sections() (+2 more)
 
+### Community 17 - "registry-readiness.cjs"
+Cohesion: 0.67
+Nodes (3): fs, main(), waitForRegistry()
+
 ## Knowledge Gaps
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -133,15 +138,15 @@ Nodes (10): closesFence(), fenceMarker(), fs, main(), readableText(), REQUIRED_C
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `repoRoot()` connect `common.cjs` to `on-merge-sync.cjs`, `routing.cjs`, `serve-graph.cjs`, `semantic-release-notes.cjs`, `reconcile-merges.cjs`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
-- **Should `ref_node_path` be split into smaller, more focused modules?**
-  _Cohesion score 0.08326530612244898 - nodes in this community are weakly interconnected._
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
+- **Should `contract-v1.mjs` be split into smaller, more focused modules?**
+  _Cohesion score 0.06779661016949153 - nodes in this community are weakly interconnected._
 - **Why does `validateStandards()` connect `validate.mjs` to `common.cjs`?**
   _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **Should `common.cjs` be split into smaller, more focused modules?**
   _Cohesion score 0.0929281122150789 - nodes in this community are weakly interconnected._
 - **Should `on-merge-sync.cjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.09288824383164006 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10453283996299723 - nodes in this community are weakly interconnected._
 - **Should `publish-refresh.cjs` be split into smaller, more focused modules?**
   _Cohesion score 0.08313725490196078 - nodes in this community are weakly interconnected._
 - **Should `validate.mjs` be split into smaller, more focused modules?**
