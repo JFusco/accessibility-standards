@@ -2,12 +2,12 @@
   "version": 1,
   "wikiRoot": "wiki",
   "counts": {
-    "nodes": 51,
-    "edges": 74,
+    "nodes": 53,
+    "edges": 81,
     "byType": {
       "index": 3,
-      "journal": 36,
-      "plan": 10,
+      "journal": 37,
+      "plan": 11,
       "topic": 2
     }
   },
@@ -39,8 +39,8 @@
       ],
       "bytes": 713,
       "degree": 1,
-      "x": 0.969797,
-      "y": 0.243914,
+      "x": 0.972023,
+      "y": 0.234886,
       "size": 8
     },
     {
@@ -64,8 +64,8 @@
       ],
       "bytes": 740,
       "degree": 1,
-      "x": 0.932472,
-      "y": 0.361242,
+      "x": 0.93742,
+      "y": 0.348202,
       "size": 8
     },
     {
@@ -83,8 +83,8 @@
       ],
       "bytes": 1083,
       "degree": 3,
-      "x": 0.881012,
-      "y": 0.473094,
+      "x": 0.889657,
+      "y": 0.456629,
       "size": 8
     },
     {
@@ -108,8 +108,8 @@
       ],
       "bytes": 542,
       "degree": 0,
-      "x": 0.816197,
-      "y": 0.577774,
+      "x": 0.829406,
+      "y": 0.558647,
       "size": 8
     },
     {
@@ -127,8 +127,8 @@
       ],
       "bytes": 773,
       "degree": 2,
-      "x": 0.739009,
-      "y": 0.673696,
+      "x": 0.757511,
+      "y": 0.652822,
       "size": 8
     },
     {
@@ -146,8 +146,8 @@
       ],
       "bytes": 945,
       "degree": 2,
-      "x": 0.650618,
-      "y": 0.759405,
+      "x": 0.674983,
+      "y": 0.737833,
       "size": 8
     },
     {
@@ -165,8 +165,8 @@
       ],
       "bytes": 1065,
       "degree": 1,
-      "x": 0.552365,
-      "y": 0.833602,
+      "x": 0.582979,
+      "y": 0.812487,
       "size": 8
     },
     {
@@ -184,8 +184,8 @@
       ],
       "bytes": 648,
       "degree": 3,
-      "x": 0.445738,
-      "y": 0.895163,
+      "x": 0.482792,
+      "y": 0.875735,
       "size": 8
     },
     {
@@ -203,8 +203,8 @@
       ],
       "bytes": 710,
       "degree": 3,
-      "x": 0.332355,
-      "y": 0.943154,
+      "x": 0.375828,
+      "y": 0.92669,
       "size": 8
     },
     {
@@ -222,8 +222,8 @@
       ],
       "bytes": 1159,
       "degree": 4,
-      "x": 0.213933,
-      "y": 0.976848,
+      "x": 0.263587,
+      "y": 0.964636,
       "size": 8
     },
     {
@@ -247,8 +247,8 @@
       ],
       "bytes": 1207,
       "degree": 2,
-      "x": 0.092268,
-      "y": 0.995734,
+      "x": 0.147647,
+      "y": 0.98904,
       "size": 8
     },
     {
@@ -272,8 +272,8 @@
       ],
       "bytes": 1296,
       "degree": 3,
-      "x": -0.030795,
-      "y": 0.999526,
+      "x": 0.029633,
+      "y": 0.999561,
       "size": 8
     },
     {
@@ -291,8 +291,8 @@
       ],
       "bytes": 504,
       "degree": 0,
-      "x": -0.153392,
-      "y": 0.988165,
+      "x": -0.088796,
+      "y": 0.99605,
       "size": 8
     },
     {
@@ -316,8 +316,8 @@
       ],
       "bytes": 609,
       "degree": 0,
-      "x": -0.273663,
-      "y": 0.961826,
+      "x": -0.205979,
+      "y": 0.978556,
       "size": 8
     },
     {
@@ -341,8 +341,8 @@
       ],
       "bytes": 529,
       "degree": 0,
-      "x": -0.389786,
-      "y": 0.920906,
+      "x": -0.32027,
+      "y": 0.947326,
       "size": 8
     },
     {
@@ -360,8 +360,8 @@
       ],
       "bytes": 1389,
       "degree": 1,
-      "x": -0.5,
-      "y": 0.866025,
+      "x": -0.430065,
+      "y": 0.902798,
       "size": 8
     },
     {
@@ -379,8 +379,8 @@
       ],
       "bytes": 504,
       "degree": 0,
-      "x": -0.602635,
-      "y": 0.798017,
+      "x": -0.533823,
+      "y": 0.845596,
       "size": 8
     },
     {
@@ -404,8 +404,8 @@
       ],
       "bytes": 825,
       "degree": 2,
-      "x": -0.696134,
-      "y": 0.717912,
+      "x": -0.630088,
+      "y": 0.776524,
       "size": 8
     },
     {
@@ -429,8 +429,8 @@
       ],
       "bytes": 803,
       "degree": 1,
-      "x": -0.779081,
-      "y": 0.626924,
+      "x": -0.717507,
+      "y": 0.696551,
       "size": 8
     },
     {
@@ -448,8 +448,8 @@
       ],
       "bytes": 709,
       "degree": 3,
-      "x": -0.850217,
-      "y": 0.526432,
+      "x": -0.794854,
+      "y": 0.6068,
       "size": 8
     },
     {
@@ -467,8 +467,8 @@
       ],
       "bytes": 504,
       "degree": 0,
-      "x": -0.908465,
-      "y": 0.41796,
+      "x": -0.861044,
+      "y": 0.508531,
       "size": 8
     },
     {
@@ -486,8 +486,8 @@
       ],
       "bytes": 2503,
       "degree": 1,
-      "x": -0.952942,
-      "y": 0.303153,
+      "x": -0.915146,
+      "y": 0.403123,
       "size": 8
     },
     {
@@ -505,8 +505,8 @@
       ],
       "bytes": 545,
       "degree": 0,
-      "x": -0.982973,
-      "y": 0.18375,
+      "x": -0.956401,
+      "y": 0.292057,
       "size": 8
     },
     {
@@ -524,8 +524,8 @@
       ],
       "bytes": 1295,
       "degree": 2,
-      "x": -0.998103,
-      "y": 0.061561,
+      "x": -0.984231,
+      "y": 0.17689,
       "size": 8
     },
     {
@@ -549,8 +549,8 @@
       ],
       "bytes": 1171,
       "degree": 3,
-      "x": -0.998103,
-      "y": -0.061561,
+      "x": -0.998244,
+      "y": 0.059241,
       "size": 8
     },
     {
@@ -568,8 +568,8 @@
       ],
       "bytes": 506,
       "degree": 0,
-      "x": -0.982973,
-      "y": -0.18375,
+      "x": -0.998244,
+      "y": -0.059241,
       "size": 8
     },
     {
@@ -587,8 +587,8 @@
       ],
       "bytes": 1077,
       "degree": 2,
-      "x": -0.952942,
-      "y": -0.303153,
+      "x": -0.984231,
+      "y": -0.17689,
       "size": 8
     },
     {
@@ -606,8 +606,8 @@
       ],
       "bytes": 1560,
       "degree": 3,
-      "x": -0.908465,
-      "y": -0.41796,
+      "x": -0.956401,
+      "y": -0.292057,
       "size": 8
     },
     {
@@ -631,8 +631,8 @@
       ],
       "bytes": 550,
       "degree": 0,
-      "x": -0.850217,
-      "y": -0.526432,
+      "x": -0.915146,
+      "y": -0.403123,
       "size": 8
     },
     {
@@ -656,8 +656,8 @@
       ],
       "bytes": 692,
       "degree": 0,
-      "x": -0.779081,
-      "y": -0.626924,
+      "x": -0.861044,
+      "y": -0.508531,
       "size": 8
     },
     {
@@ -675,8 +675,8 @@
       ],
       "bytes": 506,
       "degree": 0,
-      "x": -0.696134,
-      "y": -0.717912,
+      "x": -0.794854,
+      "y": -0.6068,
       "size": 8
     },
     {
@@ -694,8 +694,8 @@
       ],
       "bytes": 2400,
       "degree": 2,
-      "x": -0.602635,
-      "y": -0.798017,
+      "x": -0.717507,
+      "y": -0.696551,
       "size": 8
     },
     {
@@ -713,8 +713,8 @@
       ],
       "bytes": 1504,
       "degree": 5,
-      "x": -0.5,
-      "y": -0.866025,
+      "x": -0.630088,
+      "y": -0.776524,
       "size": 8
     },
     {
@@ -738,8 +738,27 @@
       ],
       "bytes": 859,
       "degree": 0,
-      "x": -0.389786,
-      "y": -0.920906,
+      "x": -0.533823,
+      "y": -0.845596,
+      "size": 8
+    },
+    {
+      "id": "wiki/journal/2026-12-14-wait-for-npm-provenance.md",
+      "label": "Wait for delayed npm provenance",
+      "type": "journal",
+      "aliases": [],
+      "githubRefs": [
+        {
+          "repository": "jfusco/accessibility-standards",
+          "kind": "issue",
+          "number": 199,
+          "url": "https://github.com/jfusco/accessibility-standards/issues/199"
+        }
+      ],
+      "bytes": 1197,
+      "degree": 5,
+      "x": -0.430065,
+      "y": -0.902798,
       "size": 8
     },
     {
@@ -763,8 +782,8 @@
       ],
       "bytes": 552,
       "degree": 0,
-      "x": -0.273663,
-      "y": -0.961826,
+      "x": -0.32027,
+      "y": -0.947326,
       "size": 8
     },
     {
@@ -782,8 +801,8 @@
       ],
       "bytes": 506,
       "degree": 0,
-      "x": -0.153392,
-      "y": -0.988165,
+      "x": -0.205979,
+      "y": -0.978556,
       "size": 8
     },
     {
@@ -794,8 +813,8 @@
       "githubRefs": [],
       "bytes": 3428,
       "degree": 4,
-      "x": 0.992421,
-      "y": 0.122888,
+      "x": 0.992981,
+      "y": 0.118273,
       "size": 12
     },
     {
@@ -806,8 +825,8 @@
       "githubRefs": [],
       "bytes": 1437,
       "degree": 2,
-      "x": -0.030795,
-      "y": -0.999526,
+      "x": -0.088796,
+      "y": -0.99605,
       "size": 8
     },
     {
@@ -818,8 +837,8 @@
       "githubRefs": [],
       "bytes": 673,
       "degree": 3,
-      "x": 0.092268,
-      "y": -0.995734,
+      "x": 0.029633,
+      "y": -0.999561,
       "size": 8
     },
     {
@@ -830,8 +849,8 @@
       "githubRefs": [],
       "bytes": 635,
       "degree": 3,
-      "x": 0.213933,
-      "y": -0.976848,
+      "x": 0.147647,
+      "y": -0.98904,
       "size": 8
     },
     {
@@ -849,8 +868,8 @@
       ],
       "bytes": 644,
       "degree": 3,
-      "x": 0.332355,
-      "y": -0.943154,
+      "x": 0.263587,
+      "y": -0.964636,
       "size": 8
     },
     {
@@ -861,8 +880,8 @@
       "githubRefs": [],
       "bytes": 15330,
       "degree": 2,
-      "x": 0.445738,
-      "y": -0.895163,
+      "x": 0.375828,
+      "y": -0.92669,
       "size": 8
     },
     {
@@ -873,8 +892,8 @@
       "githubRefs": [],
       "bytes": 725,
       "degree": 3,
-      "x": 0.552365,
-      "y": -0.833602,
+      "x": 0.482792,
+      "y": -0.875735,
       "size": 8
     },
     {
@@ -885,8 +904,8 @@
       "githubRefs": [],
       "bytes": 524,
       "degree": 3,
-      "x": 0.650618,
-      "y": -0.759405,
+      "x": 0.582979,
+      "y": -0.812487,
       "size": 8
     },
     {
@@ -897,8 +916,8 @@
       "githubRefs": [],
       "bytes": 927,
       "degree": 2,
-      "x": 0.739009,
-      "y": -0.673696,
+      "x": 0.674983,
+      "y": -0.737833,
       "size": 8
     },
     {
@@ -909,8 +928,8 @@
       "githubRefs": [],
       "bytes": 827,
       "degree": 2,
-      "x": 0.816197,
-      "y": -0.577774,
+      "x": 0.757511,
+      "y": -0.652822,
       "size": 8
     },
     {
@@ -921,8 +940,20 @@
       "githubRefs": [],
       "bytes": 799,
       "degree": 4,
-      "x": 0.881012,
-      "y": -0.473094,
+      "x": 0.829406,
+      "y": -0.558647,
+      "size": 8
+    },
+    {
+      "id": "wiki/plans/2026-12-14-wait-for-delayed-npm-provenance-a98051d164.md",
+      "label": "Wait for delayed npm provenance",
+      "type": "plan",
+      "aliases": [],
+      "githubRefs": [],
+      "bytes": 795,
+      "degree": 4,
+      "x": 0.889657,
+      "y": -0.456629,
       "size": 8
     },
     {
@@ -931,10 +962,10 @@
       "type": "index",
       "aliases": [],
       "githubRefs": [],
-      "bytes": 3363,
-      "degree": 12,
-      "x": 0.932472,
-      "y": -0.361242,
+      "bytes": 3632,
+      "degree": 13,
+      "x": 0.93742,
+      "y": -0.348202,
       "size": 12
     },
     {
@@ -943,10 +974,10 @@
       "type": "topic",
       "aliases": [],
       "githubRefs": [],
-      "bytes": 4905,
-      "degree": 46,
-      "x": 0.969797,
-      "y": -0.243914,
+      "bytes": 5503,
+      "degree": 50,
+      "x": 0.972023,
+      "y": -0.234886,
       "size": 8
     },
     {
@@ -957,8 +988,8 @@
       "githubRefs": [],
       "bytes": 1472,
       "degree": 4,
-      "x": 0.992421,
-      "y": -0.122888,
+      "x": 0.992981,
+      "y": -0.118273,
       "size": 8
     }
   ],
@@ -1002,6 +1033,13 @@
       "id": "12b6da0026f2ecd6",
       "source": "wiki/topics/project-maintenance.md",
       "target": "wiki/journal/2026-11-30-graphify-preview-scope.md",
+      "type": "link",
+      "relation": "link"
+    },
+    {
+      "id": "143156463f55407e",
+      "source": "wiki/plans/INDEX.md",
+      "target": "wiki/plans/2026-12-14-wait-for-delayed-npm-provenance-a98051d164.md",
       "type": "link",
       "relation": "link"
     },
@@ -1083,6 +1121,13 @@
       "relation": "topic"
     },
     {
+      "id": "483e4b10b1600aaa",
+      "source": "wiki/plans/2026-12-14-wait-for-delayed-npm-provenance-a98051d164.md",
+      "target": "wiki/topics/project-maintenance.md",
+      "type": "topic",
+      "relation": "topic"
+    },
+    {
       "id": "53a94a6b135ab58a",
       "source": "wiki/INDEX.md",
       "target": "wiki/topics/project-maintenance.md",
@@ -1104,11 +1149,25 @@
       "relation": "link"
     },
     {
+      "id": "56834c7b96927fd7",
+      "source": "wiki/journal/2026-12-14-wait-for-npm-provenance.md",
+      "target": "wiki/topics/project-maintenance.md",
+      "type": "link",
+      "relation": "link"
+    },
+    {
       "id": "576099385cf489ff",
       "source": "wiki/topics/project-maintenance.md",
       "target": "wiki/journal/2026-11-29-project-code-graph.md",
       "type": "link",
       "relation": "link"
+    },
+    {
+      "id": "5b5c128ba7cf748b",
+      "source": "wiki/journal/2026-12-14-wait-for-npm-provenance.md",
+      "target": "wiki/plans/2026-12-14-wait-for-delayed-npm-provenance-a98051d164.md",
+      "type": "plan",
+      "relation": "plan"
     },
     {
       "id": "5bfc23c543830374",
@@ -1307,6 +1366,13 @@
       "relation": "topic"
     },
     {
+      "id": "b13c0b973da7a02b",
+      "source": "wiki/journal/2026-12-14-wait-for-npm-provenance.md",
+      "target": "wiki/topics/project-maintenance.md",
+      "type": "topic",
+      "relation": "topic"
+    },
+    {
       "id": "b20c85141f9e1468",
       "source": "wiki/topics/project-maintenance.md",
       "target": "wiki/journal/2026-12-03-pnpm-12.md",
@@ -1347,6 +1413,13 @@
       "target": "wiki/topics/project-maintenance.md",
       "type": "topic",
       "relation": "topic"
+    },
+    {
+      "id": "d4eb8abb81c9e733",
+      "source": "wiki/journal/2026-12-14-wait-for-npm-provenance.md",
+      "target": "wiki/plans/2026-12-14-wait-for-delayed-npm-provenance-a98051d164.md",
+      "type": "link",
+      "relation": "link"
     },
     {
       "id": "d6ca0f98868fd6fd",
@@ -1396,6 +1469,13 @@
       "target": "wiki/topics/project-maintenance.md",
       "type": "topic",
       "relation": "topic"
+    },
+    {
+      "id": "e0bfcd1c802361ef",
+      "source": "wiki/topics/project-maintenance.md",
+      "target": "wiki/journal/2026-12-14-wait-for-npm-provenance.md",
+      "type": "link",
+      "relation": "link"
     },
     {
       "id": "e17545cb876cc2ae",

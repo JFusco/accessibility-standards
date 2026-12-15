@@ -3,6 +3,7 @@
 const { createHash } = require('node:crypto');
 const { execFileSync } = require('node:child_process');
 const { verify } = require('sigstore');
+const { waitForAttestation } = require('./wait-for-attestation.cjs');
 
 const registry = 'https://registry.npmjs.org/';
 const workflow = '.github/workflows/release.yml';
@@ -14,9 +15,11 @@ function expect(condition, message) {
   if (!condition) throw new Error(message);
 }
 
-async function read(url, bytes = false) {
-  const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(20000) });
-  expect(response.ok, 'Read failed with HTTP ' + response.status + ' for ' + url);
+async function read(url, bytes = false, timeout = 20000) {
+  const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(timeout) });
+  if (!response.ok) {
+    throw Object.assign(new Error('Read failed with HTTP ' + response.status + ' for ' + url), { status: response.status });
+  }
   return bytes ? Buffer.from(await response.arrayBuffer()) : response.json();
 }
 
@@ -33,7 +36,7 @@ function releaseInfo(repository, tag) {
     '--json', 'tagName,isDraft,isPrerelease,url'], { encoding: 'utf8', timeout: 30000 }));
 }
 
-async function verifyPublication({ repository, name, version, commit, runUrl, source },
+async function verifyPublication({ repository, name, version, commit, runUrl, source, attestationDeadline },
   { get = read, tagHead = remoteTag, release = releaseInfo, verifySignature = verify } = {}) {
   expect(/^[a-z0-9-]+$/.test(name) && repository === 'JFusco/' + name &&
     /^\d+\.\d+\.\d+$/.test(version) && sha.test(commit), 'Invalid release identity');
@@ -52,7 +55,10 @@ async function verifyPublication({ repository, name, version, commit, runUrl, so
   expect(integrity === 'sha512-' + hash.toString('base64'), 'Tarball integrity mismatch');
 
   const provenance = registry + '-/npm/v1/attestations/' + name + '@' + version;
-  const attestations = (await get(provenance)).attestations.filter(a =>
+  const response = attestationDeadline === undefined
+    ? await get(provenance)
+    : await waitForAttestation(provenance, get, attestationDeadline);
+  const attestations = response.attestations.filter(a =>
     a.predicateType === 'https://slsa.dev/provenance/v1');
   expect(attestations.length === 1, 'Missing or ambiguous npm provenance');
   const { bundle, predicateType } = attestations[0];
