@@ -19,3 +19,13 @@ The exact UI Design Brain pin and its catalog binding contract move together thr
 The December 4 and December 9 HTML Standard reviews confirmed the hidden and inert passages against both archived editions. [HTML Standard index review](../journal/2026-12-04-review-html-standard-index.md) · [December 9 review](../journal/2026-12-11-review-html-standard.md)
 
 Full scans group large sets of new text-only observations from one publisher. Reviewers can request individual review for an affected page using the freshness workflow. [Source issue batching](../journal/2026-12-05-source-issue-batching.md)
+
+## Coordinating npm publication
+
+The [release workflow](../../.github/workflows/release.yml) uses trusted publishing for `accessibility-standards` from main. Its `npm-main-writers` queue also covers wiki and Graphify merges. The queue is bounded, so check canceled runs and confirm that a later successful run covers each eligible commit. Push and manual publication both require the current main revision.
+
+Read the `npm-release-v1` record in the job log. For a missing record, partial publication or uncovered revision, the maintainer checks the run and rereads main, the version tag, GitHub Release, npm metadata, tarball and provenance within 15 minutes. Confirm the tag and npm commit agree and that the signed run covers the intended changes. Leave publication paused if evidence conflicts. Do not force a push, move a tag or request a speculative version. If publication succeeded and the Renovate dispatch failed, verify delivery before recovering only the missed notification.
+
+To roll back, pause automatic merges, let in-flight operations settle and reconcile their effects before reverting the coordination change. Keep published releases intact. See the [implementation record](../journal/2026-12-14-coordinate-npm-releases.md).
+
+When main advances before publication, a stale job may return `waiting` only after identifying one pending Release for the new commit and rereading its identity. The job relinquishes its queue slot immediately. Follow the recorded run within 15 minutes and verify the package or analyzer decision. A cancellation or missing successor reopens the original release obligation.
