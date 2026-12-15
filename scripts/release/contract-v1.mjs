@@ -1,4 +1,5 @@
 import test from 'node:test';
+import './successor-contract.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdtempSync, rmSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -88,6 +89,10 @@ test('real Git history covers competing feature and generated pushes, replay and
     const stale = async () => {
       git('checkout', '-q', '--detach', feature);
       await assert.rejects(admit(guard(feature), verify), /fresh eligible/);
+      const queued = await admit(guard(feature), verify, ({ tip }) => ({ sha: tip, id: 456 }));
+      assert.equal(queued.outcome, 'waiting');
+      assert.equal(queued.successor.sha, wiki);
+      await assert.rejects(admit(guard(feature), verify, () => ({ sha: feature })), /Coverage changed/);
       git('checkout', '-q', 'main');
     };
     if (index === 0) await stale();

@@ -28,7 +28,7 @@ function manifest(ref) {
   return JSON.parse(git('show', ref + ':package.json'));
 }
 
-async function admit({ repository, tested, trigger, event, ref }, verify = verifyPublication) {
+async function admit({ repository, tested, trigger, event, ref, current }, verify = verifyPublication, findSuccessor) {
   const allowWiki = event === 'workflow_run';
   expect(sha.test(tested) && sha.test(trigger) && ref === branch &&
     (allowWiki || (['push', 'workflow_dispatch'].includes(event) && tested === trigger)),
@@ -52,7 +52,18 @@ async function admit({ repository, tested, trigger, event, ref }, verify = verif
   if (descendant(base, commit)) {
     return { priorTag, base, prior, outcome: 'superseded', reason: 'The verified release contains this revision' };
   }
-  expect(base === tip, 'Newer main needs a fresh eligible run. Check coverage before retrying');
+  if (base !== tip) {
+    expect(findSuccessor, 'Newer main needs a fresh eligible run. Check coverage before retrying');
+    if (allowWiki) {
+      const files = git('diff', '--no-renames', '--name-only', '-z', tip + '^', tip).split('\0').filter(Boolean);
+      expect(files.some(path => !path.startsWith('wiki/') && path !== 'scripts/graph/data/graph.json'),
+        'Wiki-only Quality cannot inherit a release obligation');
+    }
+    const successor = findSuccessor({ repository, tip, current, quality: allowWiki });
+    expect(successor?.sha === tip && latest() === tip, 'Coverage changed during successor verification');
+    return { base, prior, priorTag, successor, outcome: 'waiting',
+      reason: 'Newer main has a verified queued Release. Check its publication within 15 minutes' };
+  }
   if (allowWiki) checkRange(trigger, base, true);
   return { priorTag, base, prior, outcome: 'authorized' };
 }
@@ -86,7 +97,9 @@ async function main(env) {
   const output = text => fs.appendFileSync(env.GITHUB_OUTPUT, text + '\n');
   const record = (key, value) => fs.writeFileSync(join(env.RUNNER_TEMP, key + '.json'), JSON.stringify(value));
   if (process.argv[2] === 'admit') {
-    const result = await admit({ repository, tested: env.TESTED_SHA, trigger, event: env.GITHUB_EVENT_NAME, ref: env.GITHUB_REF });
+    const { successor } = require('./successor.cjs');
+    const result = await admit({ repository, tested: env.TESTED_SHA, trigger,
+      event: env.GITHUB_EVENT_NAME, ref: env.GITHUB_REF, current: env.GITHUB_RUN_ID }, verifyPublication, successor);
     record('admission', result);
     output('authorized=' + (result.outcome === 'authorized'));
     return;

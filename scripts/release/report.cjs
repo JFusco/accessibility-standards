@@ -10,10 +10,11 @@ function report(env, read, now = new Date()) {
   const analysis = read('no-release');
   const prior = admission?.outcome === 'superseded' ? admission.prior : null;
   const proof = published ?? prior;
+  const successor = admission?.outcome === 'waiting' ? admission.successor : null;
   const wiki = env.SUBSTANTIVE === 'false';
   const outcome = published ? 'published' : prior ? 'superseded' :
-    analysis ? 'no-release' : wiki ? 'wiki-only' : 'failed-or-partial';
-  const reason = published ? 'Verified GitHub, npm and signed provenance' : prior ? admission.reason :
+    successor ? 'waiting' : analysis ? 'no-release' : wiki ? 'wiki-only' : 'failed-or-partial';
+  const reason = published ? 'Verified GitHub, npm and signed provenance' : (prior || successor) ? admission.reason :
     analysis ? 'No eligible release in ' + analysis.commits + ' analyzed commits' :
       wiki ? 'This wiki-only trigger covers no prior release obligation' :
         'Maintainer must inspect the failed step and reread main, tags, GitHub and npm within 15 minutes. Do not republish';
@@ -27,7 +28,7 @@ function report(env, read, now = new Date()) {
     priorTag: admission?.priorTag ?? null, releaseCommit: proof?.releaseCommit ?? null,
     version: proof?.version ?? null, outcome, reason, jobStatus: env.JOB_STATUS,
     notification: { token: env.TOKEN_OUTCOME, dispatch: env.NOTIFY_OUTCOME },
-    evidence: { url, proof: proof ?? null, registry: env.REGISTRY_OUTCOME, observedHead: env.HEAD_SHA ?? null },
+    evidence: { url, successor, proof: proof ?? null, registry: env.REGISTRY_OUTCOME, observedHead: env.HEAD_SHA ?? null },
     started: env.STARTED ?? null, completed: now.toISOString(),
   };
 }
