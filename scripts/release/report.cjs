@@ -8,6 +8,7 @@ function report(env, read, now = new Date()) {
   const admission = read('admission');
   const published = read('publication');
   const analysis = read('no-release');
+  const pending = read('pending-attestation');
   const prior = admission?.outcome === 'superseded' ? admission.prior : null;
   const proof = published ?? prior;
   const successor = admission?.outcome === 'waiting' ? admission.successor : null;
@@ -17,6 +18,7 @@ function report(env, read, now = new Date()) {
   const reason = published ? 'Verified GitHub, npm and signed provenance' : (prior || successor) ? admission.reason :
     analysis ? 'No eligible release in ' + analysis.commits + ' analyzed commits' :
       wiki ? 'This wiki-only trigger covers no prior release obligation' :
+        pending ? 'Maintainer must reread npm provenance within 15 minutes. Do not republish or notify without proof' :
         'Maintainer must inspect the failed step and reread main, tags, GitHub and npm within 15 minutes. Do not republish';
   const repository = env.GITHUB_REPOSITORY;
   const run = env.GITHUB_RUN_ID;
@@ -28,7 +30,7 @@ function report(env, read, now = new Date()) {
     priorTag: admission?.priorTag ?? null, releaseCommit: proof?.releaseCommit ?? null,
     version: proof?.version ?? null, outcome, reason, jobStatus: env.JOB_STATUS,
     notification: { token: env.TOKEN_OUTCOME, dispatch: env.NOTIFY_OUTCOME },
-    evidence: { url, successor, proof: proof ?? null, registry: env.REGISTRY_OUTCOME, observedHead: env.HEAD_SHA ?? null },
+    evidence: { url, successor, pendingAttestation: pending ?? null, proof: proof ?? null, registry: env.REGISTRY_OUTCOME, observedHead: env.HEAD_SHA ?? null },
     started: env.STARTED ?? null, completed: now.toISOString(),
   };
 }

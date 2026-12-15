@@ -2,6 +2,7 @@
 
 const fs = require('node:fs');
 const { join } = require('node:path');
+const { deadline } = require('./wait-for-attestation.cjs');
 const { setTimeout: delay } = require('node:timers/promises');
 const { git, sha, branch, expect, verifyPublication } = require('./publication.cjs');
 
@@ -77,12 +78,17 @@ async function confirm({ repository, trigger, runUrl, base, allowWiki }, verify 
   expect(git('show', '-s', '--format=%P', commit) === base, 'Release commit does not extend the checked base');
   checkRange(trigger, base, allowWiki);
   const { name, version } = manifest(commit);
+  const attestationDeadline = deadline();
   for (let attempt = 0; ; attempt++) {
     try {
       git('fetch', '--no-tags', 'origin', 'refs/heads/main:refs/remotes/origin/main');
       expect(descendant(commit, git('rev-parse', 'origin/main')), 'Release commit missing on main');
-      return await verify({ repository, name, version, commit, runUrl, source: trigger });
+      return await verify({ repository, name, version, commit, runUrl, source: trigger, attestationDeadline });
     } catch (error) {
+      if (error.pendingAttestation) {
+        Object.assign(error.pendingAttestation, { version, commit });
+        throw error;
+      }
       if (attempt === 3) throw error;
       console.warn(error.message);
       await pause(5000 * 2 ** attempt);
@@ -105,7 +111,11 @@ async function main(env) {
     return;
   }
   const base = env.BEFORE_SHA;
-  const proof = await confirm({ repository, trigger, runUrl, base, allowWiki: env.GITHUB_EVENT_NAME === 'workflow_run' });
+  const proof = await confirm({ repository, trigger, runUrl, base, allowWiki: env.GITHUB_EVENT_NAME === 'workflow_run' })
+    .catch(error => {
+      if (error.pendingAttestation) record('pending-attestation', error.pendingAttestation);
+      throw error;
+    });
   if (proof) {
     record('publication', proof);
     output('published=true');
