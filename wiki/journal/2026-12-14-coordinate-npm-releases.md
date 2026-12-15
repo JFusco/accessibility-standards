@@ -1,7 +1,8 @@
 ---
 topics: [project-maintenance]
 plans: [2026-12-14-coordinate-npm-releases-with-automated-merges-64d4c72cf3.md]
-issue: 'https://github.com/JFusco/accessibility-standards/issues/194'
+issue: 'https://github.com/jfusco/accessibility-standards/issues/194'
+issues: ['https://github.com/jfusco/accessibility-standards/issues/194']
 ---
 # Coordinate npm releases with automated merges
 
