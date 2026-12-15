@@ -1,7 +1,8 @@
 ---
 topics: [project-maintenance]
 plans: [2026-12-14-wait-for-delayed-npm-provenance-a98051d164.md]
-issue: https://github.com/JFusco/accessibility-standards/issues/199
+issue: 'https://github.com/jfusco/accessibility-standards/issues/199'
+issues: ['https://github.com/jfusco/accessibility-standards/issues/199']
 ---
 # Wait for delayed npm provenance
 
