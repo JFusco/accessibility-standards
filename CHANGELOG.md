@@ -1,3 +1,26 @@
+# Release 1.0.3
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 2 fixes, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- **release:** coordinate npm and automated merges (`de4251f`)
+- **release:** verify the queued successor (`ad1f8a7`)
+
+## Other changes
+
+- None.
+
 # Release 1.0.2
 
 ## Summary
