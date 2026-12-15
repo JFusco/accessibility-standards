@@ -1,3 +1,26 @@
+# Release 1.0.4
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 2 fixes, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- **release:** honor fractional attestation deadlines (`3dcd8a1`)
+- **release:** wait for npm provenance (`542a0f9`)
+
+## Other changes
+
+- None.
+
 # Release 1.0.3
 
 ## Summary
