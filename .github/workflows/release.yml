@@ -10,13 +10,18 @@ permissions:
   id-token: write
 
 concurrency:
-  group: accessibility-standards-release
+  group: npm-main-writers
   cancel-in-progress: false
+  queue: max
 
 jobs:
   release:
+    if: github.repository == 'JFusco/accessibility-standards' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
+      - name: Start release observation
+        run: echo "STARTED=$(date -u +%FT%TZ)" >> "$GITHUB_ENV"
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -61,13 +66,24 @@ jobs:
         id: before
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
+      - name: Verify the base and prior publication
+        id: admission
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          node scripts/release/coordinate.cjs admit
+          echo "RELEASE_ANALYSIS=$RUNNER_TEMP/analysis.json" >> "$GITHUB_ENV"
+
       - name: Publish, tag, changelog, and GitHub release
+        if: steps.admission.outputs.authorized == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: pnpm exec semantic-release
 
       - name: Detect a published release
-        id: released
+        id: candidate
+        if: always() && steps.admission.outputs.authorized == 'true'
         env:
           BEFORE_SHA: ${{ steps.before.outputs.sha }}
         run: |
@@ -76,10 +92,18 @@ jobs:
 
       - name: Wait for the release on the npm registry
         id: registry
-        if: steps.released.outputs.published == 'true'
+        if: always() && steps.candidate.outputs.published == 'true'
         timeout-minutes: 12
         continue-on-error: true
         run: node scripts/registry-readiness.cjs
+
+      - name: Verify publication or analyzer decision
+        id: released
+        if: always() && steps.admission.outputs.authorized == 'true'
+        env:
+          BEFORE_SHA: ${{ steps.before.outputs.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release/coordinate.cjs confirm
 
       - name: Mint Pin Courier token
         id: courier
@@ -109,3 +133,14 @@ jobs:
           TOKEN_OUTCOME: ${{ steps.courier.outcome }}
           NOTIFY_OUTCOME: ${{ steps.notify.outcome }}
         run: node scripts/release-notification-summary.cjs
+
+      - name: Record the release outcome
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+          TESTED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          BEFORE_SHA: ${{ steps.before.outputs.sha }}
+          REGISTRY_OUTCOME: ${{ steps.registry.outcome }}
+          TOKEN_OUTCOME: ${{ steps.courier.outcome }}
+          NOTIFY_OUTCOME: ${{ steps.notify.outcome }}
+        run: node scripts/release/report.cjs
