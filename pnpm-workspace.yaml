@@ -3,3 +3,7 @@ publicHoistPattern:
 
 packages:
   - .
+
+overrides:
+  # GHSA-qxr8-q827-836c: sigstore 4 -> cacache 20 pins glob ^13 (vulnerable >=13.0.5 <=14.0.5).
+  "glob@>=13.0.5 <14.0.6": 14.0.6
