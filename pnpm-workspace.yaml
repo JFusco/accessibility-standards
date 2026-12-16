@@ -3,3 +3,7 @@ publicHoistPattern:
 
 packages:
   - .
+
+overrides:
+  # GHSA-c6wh-w8c3-cv3g: cacache@20 (via sigstore@4) still requires glob@^13.
+  "glob@<14.0.6": "^14.0.6"
