@@ -8,3 +8,8 @@ overrides:
   # GHSA-c6wh-w8c3-cv3g and GHSA-qxr8-q827-836c (vulnerable >=13.0.5 <=14.0.5):
   # cacache@20 (via sigstore@4) still requires glob@^13.
   "glob@<14.0.6": "^14.0.6"
+  # Dependabot alert 3 (GHSA-c859-jr93-m5j4): sigstore 4 pins minimatch 10, and
+  # sigstore 5 needs Node ^24.15.0. glob 13 cannot use minimatch 11, so cacache
+  # moves to glob 14.0.8+, which depends on a fixed minimatch.
+  "@tufjs/models>minimatch": ^11.0.8
+  cacache>glob: ^14.0.8
