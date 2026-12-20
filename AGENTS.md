@@ -12,10 +12,9 @@ Use `wiki/` as this repository's durable record of executed plans, decisions, an
 - Read itinerary pages sequentially, never speculatively in parallel, and stop as soon as the answer is grounded.
 - If resolution is ambiguous, rerun with one returned exact ID; never open every candidate.
 - Never use `grep`, `find`, or recursive `rg` as initial wiki discovery. After a router miss, run at most one root-scoped exact search: `rg -n --fixed-strings "<exact term>" wiki/`. If it fails, inspect one known source path or ask one focused question; never widen the search.
-- Never read generated graph JSON directly.
 - After executing a Claude, Codex, or Cursor plan, archive it and add the journal/topic updates in the same delivery per `wiki/MECHANICS.md`.
-- Run `node scripts/wiki/discover-plans.cjs` to recover missed plans, `node scripts/wiki/build-graph.cjs` after wiki edits, and `node scripts/wiki/check.cjs` before completion.
-- The Sigma.js graph indexes only Markdown under `wiki/`; never add code nodes.
+- Run `node scripts/wiki/discover-plans.cjs` to recover missed plans and `node scripts/wiki/check.cjs` before completion.
+- The router builds relationships directly from Markdown under `wiki/`; never add code nodes.
 
 This managed block was installed for Codex, Cursor, and Claude (via `@AGENTS.md` in `CLAUDE.md`).
 <!-- wiki-skill:end -->
