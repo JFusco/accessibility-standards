@@ -1,7 +1,8 @@
 ---
 topics: [wiki-navigation]
-pr: pending
-issue: https://github.com/JFusco/accessibility-standards/issues/219
+pr: 'https://github.com/jfusco/accessibility-standards/pull/220'
+issue: 'https://github.com/jfusco/accessibility-standards/issues/219'
+issues: ['https://github.com/jfusco/accessibility-standards/issues/219']
 ---
 # Retire the wiki viewer
 
