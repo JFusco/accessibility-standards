@@ -60,8 +60,6 @@
     "release:preflight": "node scripts/check-release-commit.cjs",
     "release:preflight:selftest": "node scripts/check-release-commit.selftest.cjs",
     "wiki:check": "node scripts/wiki/check.cjs",
-    "graph:build": "node scripts/wiki/build-graph.cjs",
-    "graph:check": "node scripts/wiki/build-graph.cjs --check",
     "build": "node bin/accessibility-standards.mjs build",
     "validate": "node bin/accessibility-standards.mjs validate",
     "test": "node --test tests/unit/*.test.mjs",

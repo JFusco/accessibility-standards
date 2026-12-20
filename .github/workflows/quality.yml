@@ -53,7 +53,7 @@ jobs:
             full=false; reason='wiki-only change'
             changed_files="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"
             while IFS= read -r file; do
-              case "$file" in wiki/*|scripts/wiki/graph/data/graph.json) ;; *) full=true; reason='substantive change'; break ;; esac
+              case "$file" in wiki/*) ;; *) full=true; reason='substantive change'; break ;; esac
             done <<< "$changed_files"
             if [ -z "$changed_files" ]; then full=true; reason='empty change set'; fi
           fi
