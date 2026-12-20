@@ -25,7 +25,7 @@
 **/.env*
 **/*.json
 **/*.css
-scripts/wiki/graph/viewer/vendor/
+scripts/wiki/lib/vendor/
 **/*.selftest.*
 **/__pycache__/
 **/.venv/
