@@ -1,8 +1,9 @@
 ---
 date: 2026-12-21
-issue: https://github.com/JFusco/accessibility-standards/issues/228
+issue: 'https://github.com/jfusco/accessibility-standards/issues/228'
 topics: [project-maintenance]
 plans: [2026-12-21-recover-wiki-merges-after-temporary-read-failures-d3c9cc94b6.md]
+issues: ['https://github.com/jfusco/accessibility-standards/issues/228']
 ---
 # Recover wiki merges after temporary read failures
 
