@@ -1,3 +1,25 @@
+# Release 1.0.5
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **wiki:** recover temporary merge failures (`0676c86`)
+
 # Release 1.0.4
 
 ## Summary
