@@ -1,3 +1,74 @@
+# Accessibility Standards — agent guide
+
+## Project scope
+
+This repository defines versioned accessibility contracts for web interfaces.
+Validate claims against the cited primary authority. Distinguish normative
+requirements, APG guidance and project policy.
+
+After executing a plan, include the dated wiki journal and affected topic
+update in the initial candidate per [wiki mechanics](wiki/MECHANICS.md).
+Describe those updates accurately in the PR. Merge sync journals other
+substantive merged PRs.
+
+## Development and verification
+
+Use Node 24.14+ and the pnpm version pinned in `package.json`. Run
+`pnpm install --frozen-lockfile` and `pnpm run verify:ci`.
+For implementation changes, run the `review-implementation` skill against
+an explicit Git base and the complete scoped change. Resolve findings and
+verify the final revision.
+
+## Commit message standard
+
+Use `type(scope): action` with a lowercase scope and an imperative subject
+of at most 50 characters. Separate the body with a blank line and wrap
+body and footer lines at 72 characters.
+
+## Release rules
+
+For documentation-only changes, include `[skip release]` in every commit
+subject and the PR title. An unmarked `docs` commit triggers a patch.
+The release workflow publishes qualifying changes from `main`.
+
+## Git delivery flow
+
+For Office assignments, follow the supplied instructions. The Office owns
+publication and closeout. For interactive delivery, use these steps.
+
+1. Start from current `main`. In a safe checkout, switch to `main` and run
+   `git pull --ff-only`. If the checkout is busy or has local work, fetch
+   `origin/main` and use a clean, isolated worktree. Preserve unrelated edits.
+2. Create one actionable issue with existing labels
+   using `github-issue-creator`, or reuse the issue the request names.
+   Read back the saved issue and labels before creating the branch.
+3. Create `codex/<issue-number>-<short-slug>` from the updated base.
+4. Implement only the issue scope. Run focused tests and `pnpm run verify:ci`.
+5. Review the staged diff. Commit only intended files with a scoped
+   Conventional Commit and push the issue branch. Never bypass hooks,
+   failing checks or branch protection. Never push directly to `main`.
+6. Use a conventional title and the exact `.github/pull_request_template.md`
+   headings in order. Replace placeholders, include `Closes #<issue-number>`,
+   record checks, risks and rollback, and complete the checklist. Run
+   `pnpm run lint:pr` before opening the PR against `main`. Read back the
+   saved title, body, issue link and head.
+7. Resolve review findings and verify required checks on the current PR
+   head. Repeat after edits. Complete independent review before merging.
+   The Office merges board-delivered PRs after
+   review and checks pass. Only The Office merges Pin Courier and retained
+   Dependabot PRs. For other interactive work, merge only with user
+   authorization. Otherwise stop at the verified PR.
+8. Verify the merged PR, head, issue closure and board status. When safe,
+   fast-forward the primary checkout. Never remove it. Remove only
+   this delivery’s local and remote branches whose tips match the merged
+   head, clean temporary worktrees and scratch files. Preserve dirty,
+   advanced, unmerged or unrelated work and retained evidence.
+   Report anything left in place.
+
+## Graphify repository workflow
+
+Use the [Graphify skill](.agents/skills/graphify/SKILL.md) for maintained code in bin/, lib/, scripts/. GitHub refreshes the shared code map after mapped source reaches main. The canonical map-only PR merges after its current-head checks pass.
+
 <!-- wiki-skill:start -->
 ## Context wiki
 
@@ -18,17 +89,3 @@ Use `wiki/` as this repository's durable record of executed plans, decisions, an
 
 This managed block was installed for Codex, Cursor, and Claude (via `@AGENTS.md` in `CLAUDE.md`).
 <!-- wiki-skill:end -->
-
-## Standards and Git delivery
-
-1. Confirm the primary checkout is safe to switch. Update main with a fast-forward pull, or use an isolated clean worktree from freshly fetched origin/main. Preserve unrelated edits.
-2. Create or reuse one actionable, labeled issue with the github-issue-creator skill. Verify its saved body and labels. Branch as `codex/<issue-number>-<slug>`.
-3. Validate claims against the cited primary authority. Preserve the distinction between normative requirements, APG guidance, and project policy. After executing a plan, put the dated wiki journal and affected topic update in the initial candidate per `wiki/MECHANICS.md`, and describe them accurately in the PR; merge sync journals every other substantive merged PR.
-4. Run `pnpm install --frozen-lockfile` and `pnpm run verify:ci`. For implementation changes run the review-implementation skill against an explicit Git base and the complete scoped change. Resolve findings and verify the final target. A requested independent review must complete before merge.
-5. Commit only the issue scope with a conventional subject and push the issue branch. For a documentation-only delivery, put `[skip release]` in every commit subject and the PR title; the release rules otherwise publish a `docs` commit as a patch. Use the canonical PR template, include `Closes #<issue>`, record actual checks and risk, run `pnpm lint:pr`, then read the saved PR and head back.
-6. For board-delivered work the Office owns current-head verification, merge and closeout. Outside the Office, merge when authorized after the applicable checks and independent review pass. Pin Courier and retained Dependabot PRs merge through the Office. The release workflow publishes qualifying changes from main.
-7. After a PR ships, verify the merged PR identity and head, issue closure and board status. Fast-forward the primary checkout. Remove the delivery's clean linked worktree, local branch, remote branch and temporary files after confirming their tips match the shipped head. Preserve a dirty worktree, advanced branch or retained review evidence and report it. Never remove the primary checkout.
-
-## Graphify repository workflow
-
-Use the [Graphify skill](.agents/skills/graphify/SKILL.md) for maintained code in bin/, lib/, scripts/. GitHub refreshes the shared code map after mapped source reaches main. The canonical map-only PR merges after its current-head checks pass.
