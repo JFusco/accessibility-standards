@@ -1,11 +1,1 @@
-{
-  "1": "common.cjs",
-  "3": "publish-refresh.cjs",
-  "4": "validate.mjs",
-  "5": "audit-plan-candidates.cjs",
-  "6": "routing.cjs",
-  "10": "semantic-release-notes.cjs",
-  "11": "reconcile-merges.cjs",
-  "12": "serve-graph.cjs",
-  "15": "routing.js"
-}
+{"0": "on-merge-sync.cjs", "1": "common.cjs", "2": "contract-v1.mjs", "3": "publish-refresh.cjs", "4": "validate.mjs", "5": "audit-plan-candidates.cjs", "6": "routing.cjs", "7": "merge-wiki-sync.cjs", "8": "audit-plan-candidates.cjs", "9": "ref_node_fs", "10": "semantic-release-notes.cjs", "11": "reconcile-merges.cjs", "12": "serve-graph.cjs", "13": "reconcile-merges.cjs", "14": "semantic-release-notes.cjs", "15": "routing.js", "16": "retired-links.cjs"}
