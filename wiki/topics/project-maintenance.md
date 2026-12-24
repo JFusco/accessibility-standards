@@ -6,7 +6,7 @@ Use the issue-linked delivery flow, independent implementation review, current-h
 
 A substantive change, whether planned or not, includes its dated journal entry and affected topic update in the first candidate sent to review. The PR describes those wiki records accurately. [Wiki mechanics](../MECHANICS.md) · [Unplanned change records](../journal/2026-12-10-substantive-change-wiki-records.md)
 
-Graphify 0.9.105 maps maintained code. GitHub checks for changed inputs after merges and publishes updated artifacts through a map-only pull request after Quality, Commit message lint and Wiki integrity pass on the generated head. Native hooks provide local previews in the persistent primary checkout and skip linked worktrees. Standalone disposable checkouts set `GRAPHIFY_SKIP_HOOK=1` for Git operations and keep repository validation hooks active. [Graphify delivery](../journal/2026-11-29-project-code-graph.md) · [Preview scope](../journal/2026-11-30-graphify-preview-scope.md)
+Graphify 0.9.105 maps maintained code. GitHub checks for changed inputs after merges and publishes updated artifacts through a map-only pull request after Quality, Commit message lint and Wiki integrity pass on the generated head. [Graphify delivery](../journal/2026-11-29-project-code-graph.md) · [Superseded preview policy](../journal/2026-11-30-graphify-preview-scope.md)
 
 The map refresh verifies the recorded source revision after rebuilding. [Freshness check](../journal/2026-11-29-verified-graphify-source.md)
 
@@ -33,3 +33,10 @@ When main advances before publication, a stale job may return `waiting` only aft
 npm can expose a package before its signed attestation reaches every registry reader. During post-publication verification, an HTTP 404 for that exact attestation now triggers bounded reads. Checks pause for 5, 10 and 20 seconds and then at most 30 seconds until the ten-minute deadline. Other errors keep their existing handling. A timeout records the observed commit, version and missing URL. Verify the original signature and digest before any notification recovery. Never republish to recover a missing proof. See the [implementation record](../journal/2026-12-14-wait-for-npm-provenance.md).
 
 - 2026-12-21 — Use repository access for discovery, spread the scheduled sweeps and verify the outcome of a failed merge without repeating it. [Journal](../journal/2026-12-21-wiki-merge-recovery.md)
+
+## Shared code map
+
+GitHub publishes the six shared Graphify files through a checked pull request.
+Keep local previews isolated so ordinary Git operations leave the map clean.
+See the [Graphify skill](../../.agents/skills/graphify/SKILL.md) and the
+[publishing decision](../journal/2026-12-24-graphify-publishing.md).
