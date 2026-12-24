@@ -1,7 +1,7 @@
 ---
 topics: [project-maintenance]
-issue: 'https://github.com/JFusco/accessibility-standards/issues/237'
-issues: ['https://github.com/JFusco/accessibility-standards/issues/237']
+issue: 'https://github.com/jfusco/accessibility-standards/issues/237'
+issues: ['https://github.com/jfusco/accessibility-standards/issues/237']
 ---
 
 # Keep shared Graphify publishing in GitHub
