@@ -24,7 +24,7 @@ module.exports = {
     ],
     './scripts/semantic-release-notes.cjs',
     ['@semantic-release/changelog', { changelogFile: 'CHANGELOG.md' }],
-    ['@semantic-release/npm', { npmPublish: true }],
+    [require.resolve('@semantic-release/npm'), { npmPublish: true }],
     [
       '@semantic-release/git',
       {
