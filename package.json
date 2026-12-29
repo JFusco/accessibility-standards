@@ -79,7 +79,7 @@
     "conventional-changelog-conventionalcommits": "10.4.3",
     "husky": "9.1.7",
     "semantic-release": "26.0.2",
-    "sigstore": "4.1.1",
+    "sigstore": "5.0.2",
     "ui-design-brain": "1.18.10"
   }
 }
