@@ -310,4 +310,8 @@ test('the release plugin runs on Node 26 while consumer checks stay on Node 24',
   assert.equal(versions(after)[0], '24.14.0');
   assert.ok(before.indexOf('pnpm install --frozen-lockfile') > before.indexOf('24.14.0'));
   assert.ok(before.indexOf('pnpm install --frozen-lockfile') < before.indexOf('26.15.1'));
+  assert.ok(before.indexOf('coordinate.cjs admit') > before.indexOf('24.14.0'));
+  assert.ok(before.indexOf('coordinate.cjs admit') < before.indexOf('26.15.1'));
+  assert.ok(before.includes("Use Node 26 for semantic-release\n        if: steps.admission.outputs.authorized == 'true'"));
+  assert.ok(after.includes("Restore the consumer runtime\n        if: always() && steps.admission.outputs.authorized == 'true'"));
 });

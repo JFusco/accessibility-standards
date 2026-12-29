@@ -67,11 +67,6 @@ jobs:
         id: before
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      - name: Use Node 26 for semantic-release
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "26.15.1"
-
       - name: Verify the base and prior publication
         id: admission
         env:
@@ -81,6 +76,12 @@ jobs:
           node scripts/release/coordinate.cjs admit
           echo "RELEASE_ANALYSIS=$RUNNER_TEMP/analysis.json" >> "$GITHUB_ENV"
 
+      - name: Use Node 26 for semantic-release
+        if: steps.admission.outputs.authorized == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.15.1"
+
       - name: Publish, tag, changelog, and GitHub release
         if: steps.admission.outputs.authorized == 'true'
         env:
@@ -88,6 +89,7 @@ jobs:
         run: node node_modules/semantic-release/bin/semantic-release.js
 
       - name: Restore the consumer runtime
+        if: always() && steps.admission.outputs.authorized == 'true'
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24.14.0"
