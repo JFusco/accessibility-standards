@@ -301,3 +301,13 @@ test('a structural recurrence reopens its issue after the same bytes are accepte
   assert.match(reopened.body, /Reviewed observation: 40\/1 at /);
   assert.deepEqual(await scan('full', repeated, [{ ...closed, state: 'open', body: reopened.body }], '4'), []);
 });
+
+test('the release plugin runs on Node 26 while consumer checks stay on Node 24', async () => {
+  const source = await readFile(workflow, 'utf8');
+  const [before, after] = source.split('run: node node_modules/semantic-release/bin/semantic-release.js');
+  const versions = text => Array.from(text.matchAll(/node-version: "([^"]+)"/g), match => match[1]);
+  assert.deepEqual(versions(before), ['24.14.0', '26.15.1']);
+  assert.equal(versions(after)[0], '24.14.0');
+  assert.ok(before.indexOf('pnpm install --frozen-lockfile') > before.indexOf('24.14.0'));
+  assert.ok(before.indexOf('pnpm install --frozen-lockfile') < before.indexOf('26.15.1'));
+});
