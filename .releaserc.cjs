@@ -33,7 +33,8 @@ module.exports = {
       },
     ],
     [
-      '@semantic-release/github',
+      // The release host searches its own dependencies first for bare plugin names.
+      require.resolve('@semantic-release/github'),
       {
         successCommentCondition: false,
         failCommentCondition: false,
