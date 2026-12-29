@@ -182,7 +182,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  glob@<14.0.6: ^14.0.6
+  glob@<14.0.6: ^15.0.0
   '@tufjs/models>minimatch': ^11.0.8
   cacache>glob: ^15.0.0
 
