@@ -4,7 +4,7 @@
 
 const { spawnSync } = require('node:child_process');
 
-const BREAKING_BODY = /^BREAKING[ -]CHANGE:\s*/m;
+const BREAKING_BODY = /^[ \t]*BREAKING[ -]CHANGE:\s*/m;
 const BREAKING_HEADER = /^[a-z]+(?:\([^)]+\))?!:/;
 
 function validateReleaseCommit({ subject, body }) {

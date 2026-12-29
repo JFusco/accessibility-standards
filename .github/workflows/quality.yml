@@ -82,8 +82,30 @@ jobs:
       - name: Install dependencies
         if: steps.scope.outputs.full == 'true'
         run: pnpm install --frozen-lockfile
+      - name: Use Node 26 for analyzer tests
+        if: steps.scope.outputs.full == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.15.1"
       - name: Run complete non-fixing quality gate
         if: steps.scope.outputs.full == 'true'
         env:
           SOURCE_REVIEW_BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
         run: pnpm run verify:ci
+      - name: Restore Node 24 for consumer checks
+        if: steps.scope.outputs.full == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.14.0"
+      - name: Run non-analyzer tests at the Node floor
+        if: steps.scope.outputs.full == 'true'
+        run: |
+          tests=(tests/unit/*.test.mjs scripts/wiki/lib/merge-reads.test.cjs)
+          floor=()
+          for file in "${tests[@]}"; do
+            if [[ "$file" != tests/unit/release-config.test.mjs ]]; then floor+=("$file"); fi
+          done
+          node --test "${floor[@]}"
+      - name: Verify the packed consumer at the Node floor
+        if: steps.scope.outputs.full == 'true'
+        run: node scripts/verify-packed-consumer.mjs

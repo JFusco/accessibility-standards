@@ -55,3 +55,15 @@ test('documentation-only deliveries publish only without the skip-release marker
     null,
   );
 });
+
+test('only a breaking footer in column one raises a fix to major', async () => {
+  // Exercise the parser directly. Release preflight separately rejects breaking bodies.
+  for (const [indent, expected] of [['', 'major'], [' ', 'patch']]) {
+    const message = `fix(api): change format\n\n${indent}BREAKING CHANGE: prior format removed`;
+    const release = await analyzeCommits(analyzer[1], {
+      cwd: process.cwd(), env: {}, logger: { log() {} },
+      commits: [{ message, hash: 'a'.repeat(40) }],
+    });
+    assert.equal(release, expected, JSON.stringify(message));
+  }
+});
