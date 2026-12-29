@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import test from 'node:test';
+import { pathToFileURL } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const releaseConfig = require('../../.releaserc.cjs');
@@ -66,4 +67,35 @@ test('only a breaking footer in column one raises a fix to major', async () => {
     });
     assert.equal(release, expected, JSON.stringify(message));
   }
+});
+
+test('the release host uses the project GitHub plugin and rejects a different repository', async () => {
+  const entry = require.resolve('@semantic-release/github');
+  const configured = releaseConfig.plugins.filter(plugin => plugin[0] === entry);
+  assert.equal(configured.length, 1, 'resolve the project pin before semantic-release searches its bundled plugins');
+  const [[plugin, settings]] = configured;
+  const { verifyConditions } = await import(pathToFileURL(plugin).href);
+  const repositoryUrl = 'https://github.com/example/fixture.git';
+  const context = {
+    cwd: process.cwd(),
+    env: { GITHUB_TOKEN: 'offline-fixture', GITHUB_ACTION: 'ci' },
+    logger: { log() {}, error() {} },
+    options: { repositoryUrl, dryRun: true },
+  };
+  const requests = [];
+  const verify = cloneUrl => verifyConditions({ ...settings }, context, {
+    Octokit: class {
+      async request(route, { owner, repo }) {
+        requests.push([route, owner, repo]);
+        return { data: { clone_url: cloneUrl, permissions: { push: true } } };
+      }
+    },
+  });
+
+  await verify(repositoryUrl);
+  await assert.rejects(verify('https://github.com/example/other.git'), error =>
+    error.errors?.some(item => item.code === 'EMISMATCHGITHUBURL'),
+  );
+  const expected = ['GET /repos/{owner}/{repo}', 'example', 'fixture'];
+  assert.deepEqual(requests, [expected, expected]);
 });
