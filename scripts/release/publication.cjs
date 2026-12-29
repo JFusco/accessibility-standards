@@ -2,7 +2,6 @@
 
 const { createHash } = require('node:crypto');
 const { execFileSync } = require('node:child_process');
-const { verify } = require('sigstore');
 const { waitForAttestation } = require('./wait-for-attestation.cjs');
 
 const registry = 'https://registry.npmjs.org/';
@@ -37,7 +36,7 @@ function releaseInfo(repository, tag) {
 }
 
 async function verifyPublication({ repository, name, version, commit, runUrl, source, attestationDeadline },
-  { get = read, tagHead = remoteTag, release = releaseInfo, verifySignature = verify } = {}) {
+  { get = read, tagHead = remoteTag, release = releaseInfo, verifySignature = require('sigstore').verify } = {}) {
   expect(/^[a-z0-9-]+$/.test(name) && repository === 'JFusco/' + name &&
     /^\d+\.\d+\.\d+$/.test(version) && sha.test(commit), 'Invalid release identity');
   const tag = 'v' + version;

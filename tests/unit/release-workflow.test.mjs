@@ -302,7 +302,7 @@ test('a structural recurrence reopens its issue after the same bytes are accepte
   assert.deepEqual(await scan('full', repeated, [{ ...closed, state: 'open', body: reopened.body }], '4'), []);
 });
 
-test('the release plugin runs on Node 26 while consumer checks stay on Node 24', async () => {
+test('Sigstore and semantic-release run on Node 26 while consumer checks stay on Node 24', async () => {
   const source = await readFile(workflow, 'utf8');
   const [before, after] = source.split('run: node node_modules/semantic-release/bin/semantic-release.js');
   const versions = text => Array.from(text.matchAll(/node-version: "([^"]+)"/g), match => match[1]);
@@ -313,8 +313,21 @@ test('the release plugin runs on Node 26 while consumer checks stay on Node 24',
   assert.ok(before.indexOf('pnpm run verify:ci') > before.indexOf('26.15.1'));
   assert.ok(before.indexOf('pnpm run verify:ci') < before.lastIndexOf('24.14.0'));
   assert.ok(before.indexOf('node scripts/verify-packed-consumer.mjs') > before.lastIndexOf('24.14.0'));
-  assert.ok(before.indexOf('coordinate.cjs admit') > before.lastIndexOf('24.14.0'));
-  assert.ok(before.indexOf('coordinate.cjs admit') < before.lastIndexOf('26.15.1'));
-  assert.ok(before.includes("Use Node 26 for semantic-release\n        if: steps.admission.outputs.authorized == 'true'"));
+  const releaseRuntime = before.lastIndexOf('26.15.1');
+  assert.ok(before.indexOf('node scripts/verify-packed-consumer.mjs') < releaseRuntime);
+  assert.ok(before.indexOf('coordinate.cjs admit') > releaseRuntime);
+  const setup = before.slice(before.lastIndexOf('- name:', releaseRuntime), before.indexOf('- name:', releaseRuntime));
+  assert.match(setup, /uses: actions\/setup-node@/);
+  assert.doesNotMatch(setup, /\bif:/);
+  assert.ok(before.includes("Publish, tag, changelog, and GitHub release\n        if: steps.admission.outputs.authorized == 'true'"));
+  const confirm = after.indexOf('coordinate.cjs confirm');
+  assert.ok(confirm >= 0 && confirm < after.indexOf('24.14.0'));
   assert.ok(after.includes("Restore the consumer runtime\n        if: always() && steps.admission.outputs.authorized == 'true'"));
+});
+
+test('loading the release coordinator at the consumer floor defers Sigstore', () => {
+  execFileSync(process.execPath, ['-e', `
+    require('./scripts/release/coordinate.cjs');
+    require('node:assert/strict').equal(Boolean(require.cache[require.resolve('sigstore')]), false);
+  `], { cwd: root });
 });
