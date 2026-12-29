@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import test from 'node:test';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const releaseConfig = require('../../.releaserc.cjs');
@@ -98,4 +98,31 @@ test('the release host uses the project GitHub plugin and rejects a different re
   );
   const expected = ['GET /repos/{owner}/{repo}', 'example', 'fixture'];
   assert.deepEqual(requests, [expected, expected]);
+});
+
+async function npmPlugin() {
+  const entry = require.resolve('@semantic-release/npm');
+  const configured = releaseConfig.plugins.filter(plugin => plugin[0] === entry);
+  assert.equal(configured.length, 1, 'resolve the project npm plugin before the bundled copy');
+  const [[plugin, settings]] = configured;
+  assert.equal(settings.npmPublish, true);
+  const { verifyConditions } = await import(pathToFileURL(plugin).href);
+  // Exercise manifest checks without verifying credentials or publishing.
+  return pkgRoot => verifyConditions(
+    { ...settings, pkgRoot, npmPublish: false },
+    { cwd: fileURLToPath(new URL('../..', import.meta.url)), env: {}, options: {}, logger: { log() {} } },
+  );
+}
+
+test('the project npm plugin accepts the package manifest offline', async () => {
+  const verify = await npmPlugin();
+  await verify('.');
+});
+
+test('the project npm plugin rejects a missing package manifest', async () => {
+  const verify = await npmPlugin();
+  await assert.rejects(
+    verify('nonexistent-package-root'),
+    error => error.errors?.some(item => item.code === 'ENOPKG'),
+  );
 });
