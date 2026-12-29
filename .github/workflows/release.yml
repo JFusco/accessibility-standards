@@ -54,8 +54,24 @@ jobs:
       - name: Reject aggregated breaking-change bodies
         run: pnpm run release:preflight
 
+      - name: Use Node 26 for analyzer tests
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.15.1"
       - name: Verify source, projections, and tests
         run: pnpm run verify:ci
+      - name: Restore Node 24 for consumer checks
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.14.0"
+      - name: Run non-analyzer tests at the Node floor
+        run: |
+          tests=(tests/unit/*.test.mjs scripts/wiki/lib/merge-reads.test.cjs)
+          floor=()
+          for file in "${tests[@]}"; do
+            if [[ "$file" != tests/unit/release-config.test.mjs ]]; then floor+=("$file"); fi
+          done
+          node --test "${floor[@]}"
 
       - name: Pack and clean-install tarball
         run: node scripts/verify-packed-consumer.mjs
@@ -76,11 +92,23 @@ jobs:
           node scripts/release/coordinate.cjs admit
           echo "RELEASE_ANALYSIS=$RUNNER_TEMP/analysis.json" >> "$GITHUB_ENV"
 
+      - name: Use Node 26 for semantic-release
+        if: steps.admission.outputs.authorized == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.15.1"
+
       - name: Publish, tag, changelog, and GitHub release
         if: steps.admission.outputs.authorized == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: pnpm exec semantic-release
+        run: node node_modules/semantic-release/bin/semantic-release.js
+
+      - name: Restore the consumer runtime
+        if: always() && steps.admission.outputs.authorized == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.14.0"
 
       - name: Detect a published release
         id: candidate
@@ -110,7 +138,7 @@ jobs:
         id: courier
         if: ${{ always() && steps.released.outputs.published == 'true' }}
         continue-on-error: true
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ secrets.RENOVATE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}

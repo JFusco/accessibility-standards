@@ -18,6 +18,13 @@ const {
 const localGitVariables = execFileSync('git', ['rev-parse', '--local-env-vars'], { encoding: 'utf8' });
 for (const name of localGitVariables.trim().split(/\s+/u)) delete process.env[name];
 
+for (const indent of ['', ' ', '\t']) {
+  const subject = 'fix(api): revise format';
+  const body = `Combined changes\n\n${indent}BREAKING CHANGE: old format removed`;
+  assert.equal(validateReleaseCommit({ subject, body }).length, 1);
+}
+assert.deepEqual(validateReleaseCommit({ subject: 'fix(api): revise format', body: 'Explains BREAKING CHANGE: notation.' }), []);
+
 assert.deepEqual(validateReleaseCommit({ subject: 'feat(catalog): add official field types', body: '' }), []);
 assert.deepEqual(validateReleaseCommit({ subject: 'feat(schema)!: revise field identity', body: '' }), []);
 assert.match(
