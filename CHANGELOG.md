@@ -1,3 +1,25 @@
+# Release 1.0.6
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **agents:** clarify folder structure and project workflows (`8820c37`)
+
 # Release 1.0.5
 
 ## Summary
