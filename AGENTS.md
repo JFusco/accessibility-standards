@@ -11,6 +11,20 @@ update in the initial candidate per [wiki mechanics](wiki/MECHANICS.md).
 Describe those updates accurately in the PR. Merge sync journals other
 substantive merged PRs.
 
+## Code and folder structure
+
+Group standards under the relevant domain in `src/`, with primary source
+records in `sources/` and contract schemas in `schemas/`. Keep command
+entry points in `bin/`, reusable code in `lib/` and tests in `tests/`.
+
+Keep files focused on one responsibility. Follow the surrounding folder
+layout and naming conventions. Split independent behavior into its own file
+and test it at the boundary it changes.
+
+### Project workflows
+
+[Verification](#development-and-verification) · [Git delivery](#git-delivery-flow) · [Graphify](#graphify-repository-workflow) · [Context wiki](#context-wiki)
+
 ## Development and verification
 
 Use Node 24.14+ and the pnpm version pinned in `package.json`. Run
