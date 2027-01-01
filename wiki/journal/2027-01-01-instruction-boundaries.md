@@ -1,6 +1,8 @@
 ---
 topics: [project-maintenance]
 plans: [2027-01-01-route-reviews-to-the-accepted-evidence-f3e023d28f.md]
+issue: 'https://github.com/jfusco/accessibility-standards/issues/286'
+issues: ['https://github.com/jfusco/accessibility-standards/issues/286']
 ---
 
 # Route reviews to the accepted evidence
