@@ -4,7 +4,7 @@
 
 This repository defines versioned accessibility contracts for web interfaces.
 Validate claims against the cited primary authority. Distinguish normative
-requirements, APG guidance and project policy.
+requirements, informative APG guidance and project policy.
 
 After executing a plan, include the dated wiki journal and affected topic
 update in the initial candidate per [wiki mechanics](wiki/MECHANICS.md).
@@ -13,13 +13,37 @@ substantive merged PRs.
 
 ## Code and folder structure
 
-Group standards under the relevant domain in `src/`, with primary source
-records in `sources/` and contract schemas in `schemas/`. Keep command
-entry points in `bin/`, reusable code in `lib/` and tests in `tests/`.
+- Author contracts in `src/` by domain and declare sources in `src/sources.yml`.
+  Keep normative requirements, informative guidance and project policy distinct.
+- [Reviewed evidence](sources/AGENTS.md) covers baseline decisions, source
+  scans, retained observations, locator changes and tests, including changes
+  that start in `scripts/` or `src/`.
+- `lib/validate.mjs` checks contracts against the existing rules and schemas.
+  `lib/compile-applicability.mjs` handles applicability. Keep the pinned UI
+  catalog check in `lib/ui-design-brain.mjs` and origin tracking in
+  `lib/provenance.mjs`. UI Design Brain supplies pattern identity only.
+- `lib/consumer.mjs` owns contract lookup and managed consumer instructions.
+  Keep repository maintenance guidance out of installed blocks. Extend the
+  library before adding command handling in `bin/`. Regenerate derived files
+  through `pnpm build`.
 
-Keep files focused on one responsibility. Follow the surrounding folder
-layout and naming conventions. Split independent behavior into its own file
-and test it at the boundary it changes.
+## Code Review Rules
+
+Group changes by responsibility and functionality. Keep cohesive rules
+together, split independently changing decisions and trace each rule to its
+caller. Flag new policy inferred from an example, duplicate validation in a
+command, and changed public contracts without compatibility evidence.
+Exercise a valid mapping and a mismatched manifest with
+`node --test tests/unit/adapter.test.mjs tests/unit/contracts.test.mjs`.
+Use `pnpm test:packed` to check repeated initialization and preserved user text.
+
+Read the linked guidance before editing or reviewing its area, including
+test-only work and changes to generated output. Follow every affected route
+when scope expands. Use the revision supplied by The Office for the root
+and local files (`git show <revision>:<path>`). Otherwise use the checkout.
+For an unpinned review of new rules, use the accepted base to judge the diff.
+If a scope did not yet exist there, apply the parent. Report a failed read
+before proceeding. Local guidance cannot expand delivery or release authority.
 
 ### Project workflows
 

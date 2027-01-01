@@ -40,3 +40,9 @@ GitHub publishes the six shared Graphify files through a checked pull request.
 Keep local previews isolated so ordinary Git operations leave the map clean.
 See the [Graphify skill](../../.agents/skills/graphify/SKILL.md) and the
 [publishing decision](../journal/2026-12-24-graphify-publishing.md).
+
+## Route reviews to the accepted evidence
+
+The [root guide](../../AGENTS.md) keeps standards and policy with their owners. The [evidence guide](../../sources/AGENTS.md) explains which observation supports a baseline change. Installed instructions remain a separate consumer contract.
+
+[Decision and verification](../journal/2027-01-01-instruction-boundaries.md)
